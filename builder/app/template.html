@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC00780 Build Guide</title>
+<style>
+:root{
+  --bg:#f4f5f7; --panel:#ffffff; --ink:#1b1f24; --muted:#5b6470; --line:#dfe3e8;
+  --accent:#0b62d6; --accent-ink:#ffffff; --ok:#1f8a4c; --warn:#b26a00; --warn-bg:#fff4e0; --bad:#b42318;
+  --hl:#ff7a00; --chip:#eef2f7;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+.mono{font-family:Consolas,"Cascadia Mono",Menlo,monospace}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;background:#14213d;color:#fff;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;font-weight:600;white-space:nowrap}
+header .sp{flex:1}
+header input{padding:7px 10px;border-radius:8px;border:0;width:220px}
+header button{background:#ffffff1f;color:#fff;border:1px solid #ffffff33;border-radius:8px;padding:7px 12px}
+header button:hover{background:#ffffff33}
+#home{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+#home h2{font-size:22px;margin:4px 0 4px}
+#home p.lead{color:var(--muted);margin:0 0 18px}
+.search{display:flex;gap:10px;margin-bottom:18px}
+.search input{flex:1;font-size:20px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;text-align:left}
+.card:hover{border-color:var(--accent);box-shadow:0 2px 10px #0b62d61a}
+.card .sku{font-weight:700;font-size:17px}
+.card .d{color:var(--muted);font-size:13px;margin:3px 0 8px;min-height:36px}
+.card .b{font-size:13px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;background:var(--chip);color:var(--muted);margin-left:6px;vertical-align:2px}
+.tag.inf{background:#fff4e0;color:var(--warn)}
+details.more{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+details.more summary{cursor:pointer;font-weight:600}
+table.plain{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+table.plain td,table.plain th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+
+#work{display:none;height:calc(100vh - 54px);grid-template-columns:270px minmax(420px,1fr) minmax(380px,44%);}
+#work.on{display:grid}
+#side{background:#fff;border-right:1px solid var(--line);overflow:auto;padding:14px}
+.basecard{background:#eaf2ff;border:1px solid #bcd4fb;border-radius:var(--r);padding:10px 12px;margin-bottom:12px}
+.basecard .k{font-size:11px;font-weight:700;letter-spacing:.06em;color:#0b4aa8}
+.basecard .v{font-size:18px;font-weight:700}
+.basecard .s{font-size:12px;color:var(--muted)}
+.target{font-size:12px;color:var(--muted);margin-bottom:6px}
+.target b{color:var(--ink);font-size:15px}
+ol.steps{list-style:none;margin:8px 0 0;padding:0}
+ol.steps li{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+ol.steps li:hover{background:#f1f4f8}
+ol.steps li.cur{background:#e6efff;font-weight:600}
+ol.steps li .n{flex:0 0 24px;height:24px;border-radius:50%;background:#e9edf2;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+ol.steps li.done .n{background:var(--ok);color:#fff}
+ol.steps li .w{color:var(--warn);font-size:12px;margin-left:auto}
+.prog{height:8px;background:#e9edf2;border-radius:6px;overflow:hidden;margin:6px 0 2px}
+.prog i{display:block;height:100%;background:var(--ok);width:0}
+.serial{display:flex;gap:6px;align-items:center;margin:10px 0 4px;font-size:13px}
+.serial label{white-space:nowrap}
+.serial input{flex:1;min-width:0;width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:6px}
+
+#main{overflow:auto;padding:18px 22px 90px}
+.stephead .of{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.stephead h2{margin:2px 0 4px;font-size:26px;line-height:1.2}
+.stephead .why{color:var(--muted);margin:0 0 14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:14px}
+.box h3{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+ol.how{margin:0;padding-left:22px;font-size:16px}
+ol.how li{margin:4px 0}
+table.parts{border-collapse:collapse;width:100%;font-size:14px}
+table.parts th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:6px 6px;border-bottom:2px solid var(--line)}
+table.parts td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.parts tr.skip td{opacity:.55}
+table.parts .loc{font-weight:700;font-size:15px}
+table.parts .loc a{color:var(--accent);text-decoration:none;border-bottom:1px dashed var(--accent);cursor:pointer}
+table.parts .pn{font-weight:700}
+table.parts .ds{color:var(--muted);font-size:12px}
+table.parts .was{color:var(--muted);font-size:12px}
+.verb{display:inline-block;font-weight:700;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;background:#e8eef7;color:#1b3a68}
+.verb.Replace{background:#e6efff;color:#0b4aa8}
+.verb.Install,.verb.Install.shunt,.verb.Apply{background:#e5f5ec;color:#15693a}
+.verb.Remove,.verb.Cut{background:#fde8e7;color:var(--bad)}
+.verb.Add{background:#f2eafe;color:#5b2ca0}
+.verb.Connect{background:#e8f6f8;color:#0e6470}
+.verb.Use{background:#f4f1e8;color:#6b5a1f}
+.flag{background:var(--warn-bg);border:1px solid #f2d29b;border-left:5px solid var(--warn);border-radius:8px;padding:9px 12px;margin-bottom:8px;font-size:14px}
+.flag b{color:var(--warn)}
+.navbar{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 0}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 18px;font-weight:600}
+.btn.primary{background:var(--ok);color:#fff;border-color:var(--ok);font-size:16px;padding:12px 24px}
+.btn.primary.undo{background:#fff;color:var(--ok)}
+.eng{font-size:13px}
+.eng summary{cursor:pointer;color:var(--muted);font-weight:600}
+.eng .iss{border-top:1px solid var(--line);padding:6px 0}
+.eng .sev{font-weight:700;color:var(--bad)}
+
+#viewer{position:relative;background:#1b2430;border-left:1px solid var(--line);min-height:300px}
+#viewer canvas{display:block;width:100%;height:100%}
+.vbar{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;pointer-events:none}
+.vbar button,.vbar input{pointer-events:auto;background:#ffffffe6;border:0;border-radius:8px;padding:6px 10px;font-size:13px}
+.vbar input{width:110px}
+.vbar .sp{flex:1}
+.chips{position:absolute;left:10px;right:10px;bottom:34px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
+.chip{background:#ff7a00;color:#fff;border:0;border-radius:20px;padding:4px 10px;font-weight:700;font-size:13px}
+.chip.no{background:#ffffff33;color:#ddd;font-weight:500}
+.vnote{position:absolute;left:10px;right:10px;bottom:8px;color:#aab4c2;font-size:11px;z-index:2}
+.vload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfd6df;font-size:14px}
+.seg{display:inline-flex;pointer-events:auto;border-radius:8px;overflow:hidden;background:#ffffffe6}
+.seg button{border-radius:0 !important;background:transparent !important;font-weight:700}
+.seg button.on{background:#ff7a00 !important;color:#fff}
+#v2d{position:absolute;inset:0;display:none;background:#0d3b22;cursor:grab;touch-action:none}
+#v2d.on{display:block}
+#v2d svg{width:100%;height:100%;display:block}
+#v2d.drag{cursor:grabbing}
+.issuebtn{background:#fff;border:1px solid #e3b3ad;color:var(--bad);border-radius:10px;padding:11px 16px;font-weight:600}
+.issuebox{background:#fff6f5;border:1px solid #f0c8c3;border-radius:var(--r);padding:10px 14px;margin-top:12px}
+.issuebox textarea{width:100%;min-height:70px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px}
+.issuebox .it{border-top:1px solid #f0d8d5;padding:6px 0;font-size:14px}
+.issuebox .it small{color:var(--muted)}
+#issmodal{position:fixed;inset:0;background:#0007;display:none;z-index:20;align-items:center;justify-content:center}
+#issmodal.on{display:flex}
+#issmodal .panel{background:#fff;border-radius:12px;max-width:1000px;width:94vw;max-height:84vh;overflow:auto;padding:18px 20px}
+#issmodal table{border-collapse:collapse;width:100%;font-size:13px}
+#issmodal td,#issmodal th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+
+#printout{display:none}
+@media (max-width:1100px){
+  #work.on{grid-template-columns:230px 1fr;grid-template-rows:auto 420px;height:auto}
+  #viewer{grid-column:1 / span 2;height:420px}
+}
+@media print{
+  header,#home,#work{display:none !important}
+  #printout{display:block;font-size:11px}
+  #printout h1{font-size:16px;margin:0}
+  #printout .ps{page-break-inside:avoid;border:1px solid #999;margin:6px 0;padding:6px 8px}
+  #printout table{border-collapse:collapse;width:100%}
+  #printout td,#printout th{border:1px solid #bbb;padding:2px 4px;text-align:left;vertical-align:top}
+  #printout .sig{margin-top:4px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>PC00780 Build Guide</h1>
+  <span id="hdrsku" class="mono"></span>
+  <span class="sp"></span>
+  <button id="btnHome" title="Pick another board">All boards</button>
+  <button id="btnIssues" title="Issues logged on this PC">Issue log</button>
+  <button id="btnPrint" title="Print a paper traveler for this board">Print traveler</button>
+</header>
+
+<section id="home">
+  <h2>Which board are you building?</h2>
+  <p class="lead">Type the final part number (PC00780-XXXX). The guide tells you which base board to start from and walks you through every change, with the parts highlighted on the 3D board.</p>
+  <div class="search"><input id="q" placeholder="e.g. 3024 or PC00780-4017" autocomplete="off" autofocus></div>
+  <div id="cards" class="grid"></div>
+  <details class="more" id="fullbuilds"><summary>Full builds and base boards (not conversions)</summary><div></div></details>
+  <details class="more" id="missing"><summary></summary><p style="color:var(--muted);font-size:13px">These SKUs have no Oracle BOM with ref des in the review folder yet. Add the BOM export and rebuild this guide to cover them.</p><table class="plain"><thead><tr><th>SKU</th><th>Description</th><th>Yearly use</th><th>WIs on file</th></tr></thead><tbody></tbody></table></details>
+  <p style="color:var(--muted);font-size:12px;margin-top:20px" id="buildinfo"></p>
+</section>
+
+<section id="work">
+  <aside id="side">
+    <div class="target">Building <b id="tSku" class="mono"></b><br><span id="tDesc"></span></div>
+    <div class="basecard"><div class="k">START WITH BASE BOARD</div><div class="v mono" id="bSku"></div><div class="s" id="bDesc"></div></div>
+    <div class="serial"><label for="sn">Board S/N</label><input id="sn" placeholder="optional"></div>
+    <div class="prog"><i id="progbar"></i></div>
+    <div style="font-size:12px;color:var(--muted)" id="progtxt"></div>
+    <ol class="steps" id="steplist"></ol>
+  </aside>
+  <main id="main"></main>
+  <div id="viewer">
+    <div class="vload" id="vload">Loading 3D board...</div>
+    <div id="v2d"></div>
+    <div class="vbar">
+      <span class="seg"><button id="m3d" class="on" title="3D model">3D</button><button id="m2d" title="2D assembly view (top side)">2D</button></span>
+      <button id="vFit" title="Zoom to this step's parts">Zoom to step</button>
+      <button id="vAll" title="Show the whole board">Whole board</button>
+      <button id="vTop" title="Look straight down">Top view</button>
+      <span class="sp"></span>
+      <input id="vFind" placeholder="Find ref des" title="Type a ref des (e.g. R120) and press Enter">
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="vnote" id="vnote">3D: PC00780.stp (standard board). Part locations: PC00781 rev D test-point data. 1U and reduced-height boards have different heatsinks and magnetics. Drag to rotate, scroll to zoom, right-drag to pan.</div>
+  </div>
+</section>
+
+<section id="printout"></section>
+<div id="issmodal"><div class="panel">
+  <div style="display:flex;align-items:center;gap:10px"><h2 style="margin:0;flex:1">Issue log</h2>
+  <button class="btn" id="issCsv">Export CSV</button><button class="btn" id="issClose">Close</button></div>
+  <p style="color:var(--muted);font-size:13px">Issues are saved on this PC. Export the CSV and send it to Engineering.</p>
+  <div id="isslist"></div>
+</div></div>
+
+<script>/*THREE*/</script>
+<script>/*ORBIT*/</script>
+<script>
+const DATA = /*DATA*/;
+const BOARD_META = /*META*/;
+const MASKS = /*MASKS*/;
+const BOARD_B64 = "/*BOARD*/";
+const BOARD2D_B64 = "/*BOARD2D*/";
+const BOXES2D = /*BOXES2D*/;
+</script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const SKUS = DATA.skus.slice().sort((a,b)=>(b.usage||0)-(a.usage||0));
+const BYSKU = Object.fromEntries(SKUS.map(s=>[s.sku,s]));
+let cur = null, stepIx = 0, done = {};
+
+/* ---------------- home ---------------- */
+function renderCards(filter){
+  const f = (filter||'').trim().toUpperCase().replace(/^PC00780-?/,'');
+  const list = SKUS.filter(s => !f || s.sku.toUpperCase().includes(f) || s.desc.toUpperCase().includes(f));
+  $('#cards').innerHTML = list.map(s => `
+    <button class="card" data-sku="${esc(s.sku)}">
+      <div class="sku mono">${esc(s.sku)}${s.in_matrix ? '' : '<span class="tag inf" title="Mods inferred from the BOM; not yet in the mod matrix">from BOM</span>'}</div>
+      <div class="d">${esc(s.desc)}</div>
+      <div class="b">Start from <b class="mono">${esc(s.base)}</b> &middot; ${s.steps.length} steps${s.usage ? ` &middot; ${Math.round(s.usage)}/yr` : ''}</div>
+    </button>`).join('') || `<p style="color:var(--muted)">No board with a BOM matches "${esc(filter)}". Check the list below.</p>`;
+}
+function renderHome(){
+  renderCards('');
+  const fb = DATA.bases.map(b => `<tr><td class="mono">${esc(b.sku)}</td><td>${esc(b.desc)}</td><td>${b.full ? 'Full build from bare PCB, use its assembly WI ('+esc((b.wis||[]).join(', '))+')' : 'Base board, used as a starting point'}</td></tr>`).join('');
+  $('#fullbuilds div').innerHTML = `<table class="plain"><thead><tr><th>PN</th><th>Description</th><th>Note</th></tr></thead><tbody>${fb}</tbody></table>`;
+  $('#missing summary').textContent = `Boards with no ref des BOM in the folder yet (${DATA.missing.length})`;
+  $('#missing tbody').innerHTML = DATA.missing.map(m => `<tr><td class="mono">${esc(m.sku)}</td><td>${esc(m.desc)}</td><td>${m.usage ? Math.round(m.usage*10)/10 : ''}</td><td>${esc(m.wis||'')}</td></tr>`).join('');
+  $('#buildinfo').textContent = `Built ${DATA.built} from the Oracle ref des BOMs, the PC00780 mod catalog and the WI review in PCBA_Review. ${SKUS.length} boards covered.`;
+}
+$('#q').addEventListener('input', e => renderCards(e.target.value));
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter'){ const c = document.querySelector('#cards .card'); if (c) openSku(c.dataset.sku); }});
+$('#cards').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openSku(c.dataset.sku); });
+$('#btnHome').onclick = () => { location.hash = ''; showHome(); };
+function showHome(){ cur = null; $('#home').style.display = ''; $('#work').classList.remove('on'); $('#hdrsku').textContent = ''; }
+
+/* ---------------- work ---------------- */
+function sn(){ return $('#sn').value.trim(); }
+function key(){ return 'pc780guide:' + cur.sku + ':' + (sn() || '-'); }
+function issues(){ return store.get('pc780guide:issues') || []; }
+function updIssBtn(){ const n = issues().length; $('#btnIssues').textContent = n ? `Issue log (${n})` : 'Issue log'; }
+function csvCell(v){ v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
+$('#btnIssues').onclick = () => {
+  const all = issues().slice().reverse();
+  $('#isslist').innerHTML = all.length ? `<table><thead><tr><th>When</th><th>SKU</th><th>S/N</th><th>Step</th><th>Issue</th><th>By</th></tr></thead><tbody>${all.map(x=>`<tr><td>${esc(new Date(x.ts).toLocaleString())}</td><td class="mono">${esc(x.sku)}</td><td>${esc(x.sn)}</td><td>${esc(x.step)}. ${esc(x.title)}</td><td>${esc(x.text)}</td><td>${esc(x.who)}</td></tr>`).join('')}</tbody></table>` : '<p>No issues logged yet.</p>';
+  $('#issmodal').classList.add('on');
+};
+$('#issClose').onclick = () => $('#issmodal').classList.remove('on');
+$('#issmodal').onclick = e => { if (e.target.id === 'issmodal') $('#issmodal').classList.remove('on'); };
+$('#issCsv').onclick = () => {
+  const rows = [['timestamp','sku','rev','serial','step','step_title','issue','reported_by']].concat(issues().map(x=>[x.ts,x.sku,x.rev,x.sn,x.step,x.title,x.text,x.who]));
+  const blob = new Blob([rows.map(r=>r.map(csvCell).join(',')).join('\r\n')], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pc00780_build_issues_' + new Date().toISOString().slice(0,10) + '.csv'; a.click();
+};
+updIssBtn();
+function openSku(sku){
+  cur = BYSKU[sku]; if (!cur) return;
+  location.hash = sku;
+  $('#home').style.display = 'none'; $('#work').classList.add('on');
+  $('#hdrsku').textContent = cur.sku + ' rev ' + cur.rev;
+  $('#tSku').textContent = cur.sku + ' rev ' + cur.rev;
+  $('#tDesc').textContent = cur.desc;
+  $('#bSku').textContent = cur.base + ' rev ' + cur.base_rev;
+  $('#bDesc').textContent = cur.base_desc;
+  $('#sn').value = '';
+  loadProgress();
+  stepIx = 0;
+  const firstOpen = cur.steps.findIndex(s => !done[s.n]);
+  if (firstOpen > 0) stepIx = firstOpen;
+  render();
+  V.whenReady(() => V.showStep(cur.steps[stepIx]));
+}
+$('#sn').addEventListener('change', () => { loadProgress(); render(); });
+function loadProgress(){ done = store.get(key()) || {}; }
+function saveProgress(){ store.set(key(), done); }
+
+function render(){
+  const steps = cur.steps;
+  $('#steplist').innerHTML = steps.map((s,i) => `<li data-i="${i}" class="${i===stepIx?'cur':''} ${done[s.n]?'done':''}"><span class="n">${done[s.n]?'&#10003;':s.n}</span><span>${esc(s.title)}</span>${s.flags && s.flags.length ? '<span class="w" title="Has engineering notes">&#9888;</span>' : ''}</li>`).join('');
+  const nd = steps.filter(s => done[s.n]).length;
+  $('#progbar').style.width = (100*nd/steps.length) + '%';
+  $('#progtxt').textContent = `${nd} of ${steps.length} steps done`;
+  const s = steps[stepIx];
+  let h = `<div class="stephead"><div class="of">Step ${s.n} of ${steps.length}</div><h2>${esc(s.title)}</h2><p class="why">${esc(s.why||'')}</p></div>`;
+  if (s.kind === 'start'){
+    h += `<div class="box" style="border-color:#bcd4fb;background:#f3f8ff"><h3>Base board</h3><div style="font-size:22px;font-weight:700" class="mono">${esc(cur.base)} rev ${esc(cur.base_rev)}</div><div style="color:var(--muted)">${esc(cur.base_desc)}</div></div>`;
+  }
+  if (s.how && s.how.length) h += `<div class="box"><h3>What to do</h3><ol class="how">${s.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;
+  if (s.lines && s.lines.length){
+    h += `<div class="box"><h3>Parts and locations</h3><table class="parts"><thead><tr><th>Do</th><th>Location</th><th>Part</th><th>Qty</th><th>On the base board now</th></tr></thead><tbody>`;
+    for (const l of s.lines){
+      const skip = l.status === 'not_on_bom';
+      const loc = l.refdes ? linkRefs(l.refdes, l.hl) : (l.note ? `<span class="ds">${esc(l.note)}</span>` : '<span class="ds">&ndash;</span>');
+      const part = l.pn ? `<div class="pn mono">${esc(l.pn)}</div><div class="ds">${esc(l.desc||'')}</div>` : '<span class="ds">no part</span>';
+      const was = (l.was||[]).map(w=>esc(w)).join('<br>') || (l.action==='install' && !['Use','Apply'].includes(l.verb) ? '<span class="was">empty</span>' : '');
+      const vcls = (l.verb||'').split(' ')[0];
+      h += `<tr class="${skip?'skip':''}"><td><span class="verb ${esc(vcls)}">${esc(l.verb)}</span>${skip?'<div class="ds" style="color:var(--warn)">not on BOM</div>':''}</td><td class="loc mono">${loc}${l.refdes && l.note ? `<div class="ds">${esc(l.note)}</div>` : ''}</td><td>${part}</td><td class="mono">${esc(l.qty)} ${esc(l.uom||'')}</td><td class="was">${was}</td></tr>`;
+    }
+    h += `</tbody></table></div>`;
+  }
+  if (s.flags && s.flags.length) h += s.flags.map(f => `<div class="flag"><b>Engineering to confirm:</b> ${esc(f)}</div>`).join('');
+  if (s.kind === 'start'){
+    const iss = (cur.issues||[]).map(x => `<div class="iss"><span class="sev">${esc(x.sev)}</span> <b>${esc(x.id)}</b> ${esc(x.cat)}: ${esc(x.finding)}<div style="color:var(--muted)">Recommendation: ${esc(x.rec||'')}</div></div>`).join('');
+    const mods = Object.entries(cur.mods||{}).map(([k,v])=>`${esc(k)} = ${esc(v)}`).join(', ');
+    h += `<details class="box eng"><summary>Engineering detail</summary><p><b>Mods:</b> ${mods || 'none'}<br><b>Source:</b> ${esc(cur.mod_source)}<br><b>Oracle BOM file:</b> ${esc(cur.source)}</p>${iss ? '<p><b>Open review issues for this SKU</b></p>'+iss : '<p>No open review issues logged for this SKU.</p>'}</details>`;
+  }
+  const myIss = issues().filter(x => x.sku === cur.sku && x.sn === sn() && x.step === s.n);
+  h += `<div class="issuebox" id="issbox" style="${myIss.length ? '' : 'display:none'}"><b>Issues on this step</b>
+        ${myIss.map(x => `<div class="it">${esc(x.text)}<br><small>${new Date(x.ts).toLocaleString()}${x.who ? ' &middot; ' + esc(x.who) : ''}</small></div>`).join('')}
+        <div id="issform" style="display:none;margin-top:8px"><textarea id="isstext" placeholder="What is wrong? e.g. part not in kit, WI says K1 but BOM says K5, pad lifted at R120..."></textarea>
+        <div style="display:flex;gap:8px;margin-top:6px"><input id="isswho" placeholder="Your name / initials" style="flex:1;padding:7px;border:1px solid var(--line);border-radius:8px">
+        <button class="btn" id="isssave" style="background:var(--bad);color:#fff;border-color:var(--bad)">Save issue</button></div></div></div>`;
+  const isDone = !!done[s.n];
+  h += `<div class="navbar"><span style="display:flex;gap:8px"><button class="btn" id="prev" ${stepIx===0?'disabled':''}>&larr; Back</button><button class="issuebtn" id="issopen" title="Log a problem with this step">&#9873; Report issue</button></span>
+        <button class="btn primary ${isDone?'undo':''}" id="next">${isDone ? 'Done &#10003; (click to undo)' : (stepIx===steps.length-1 ? 'Mark done &#10003;' : 'Done, next step &rarr;')}</button></div>`;
+  $('#main').innerHTML = h;
+  $('#main').scrollTop = 0;
+  $('#prev').onclick = () => go(stepIx-1);
+  $('#issopen').onclick = () => { $('#issbox').style.display = ''; $('#issform').style.display = ''; $('#isswho').value = store.get('pc780guide:who') || ''; $('#isstext').focus(); };
+  $('#isssave').onclick = () => {
+    const t = $('#isstext').value.trim(); if (!t) return;
+    const who = $('#isswho').value.trim(); store.set('pc780guide:who', who);
+    const all = issues(); all.push({ts:new Date().toISOString(), sku:cur.sku, rev:cur.rev, sn:sn(), step:s.n, title:s.title, who, text:t});
+    store.set('pc780guide:issues', all); updIssBtn(); render();
+  };
+  $('#next').onclick = () => {
+    if (done[s.n]) { delete done[s.n]; saveProgress(); render(); return; }
+    done[s.n] = new Date().toISOString(); saveProgress();
+    if (stepIx < steps.length-1) go(stepIx+1); else render();
+  };
+  document.querySelectorAll('#main a[data-ref]').forEach(a => a.onclick = () => V.focusRefs([a.dataset.ref]));
+}
+function linkRefs(text, hl){
+  const set = new Set(hl||[]);
+  return esc(text).replace(/\b([A-Z]{1,3}_?[A-Z]*\d+[A-Z]?)\b/g, m => {
+    const r = m === 'JP_SAT1' || m === 'JP_SAT2' ? 'JP_SAT' : (m==='HS1'?'H1':m==='HS2'?'H2':m);
+    return set.has(r) ? `<a data-ref="${r}" title="Show ${m} on the 3D board">${m}</a>` : m;
+  });
+}
+function go(i){
+  if (i < 0 || i >= cur.steps.length) return;
+  stepIx = i; render(); V.showStep(cur.steps[stepIx]);
+}
+$('#steplist').addEventListener('click', e => { const li = e.target.closest('li'); if (li) go(+li.dataset.i); });
+document.addEventListener('keydown', e => {
+  if (!cur || e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') go(stepIx+1);
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(stepIx-1);
+});
+
+/* ---------------- print traveler ---------------- */
+$('#btnPrint').onclick = () => {
+  if (!cur){ alert('Pick a board first.'); return; }
+  const sn = $('#sn').value.trim();
+  let h = `<h1>${esc(cur.sku)} rev ${esc(cur.rev)} build traveler</h1><div>${esc(cur.desc)}</div>
+    <div><b>Start with:</b> ${esc(cur.base)} rev ${esc(cur.base_rev)} &nbsp; <b>S/N:</b> ${esc(sn)||'________________'} &nbsp; <b>Printed:</b> ${new Date().toLocaleDateString()}</div>`;
+  for (const s of cur.steps){
+    h += `<div class="ps"><b>&#9744; Step ${s.n}: ${esc(s.title)}</b>`;
+    if (s.how && s.how.length) h += `<ol>${s.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+    if (s.lines && s.lines.length) h += `<table><tr><th>Do</th><th>Location</th><th>Part</th><th>Qty</th><th>Was</th></tr>${s.lines.map(l=>`<tr><td>${esc(l.verb)}${l.status==='not_on_bom'?' (NOT ON BOM)':''}</td><td>${esc(l.refdes||l.note||'')}</td><td>${esc(l.pn||'')} ${esc(l.desc||'')}</td><td>${esc(l.qty)} ${esc(l.uom||'')}</td><td>${(l.was||[]).map(esc).join('; ')}</td></tr>`).join('')}</table>`;
+    if (s.flags && s.flags.length) h += s.flags.map(f=>`<div>&#9888; ${esc(f)}</div>`).join('');
+    const pi = issues().filter(x => x.sku === cur.sku && x.sn === sn && x.step === s.n);
+    if (pi.length) h += pi.map(x => `<div>&#9873; Issue: ${esc(x.text)} (${esc(x.who||'')} ${new Date(x.ts).toLocaleDateString()})</div>`).join('');
+    h += `<div class="sig">Tech: __________ Date: ________ &nbsp; Issues: ____________________________</div></div>`;
+  }
+  $('#printout').innerHTML = h;
+  window.print();
+};
+
+/* ---------------- 2D assembly view (Gerber top copper + mask + silkscreen) ---------------- */
+const D2 = (function(){
+  const el = $('#v2d'); const NS = 'http://www.w3.org/2000/svg';
+  const BW = 381, BH = 205, BX = -8, BY = -12;      // board extents in mm, y up
+  let svg, hlg, vb = null, built = false, pending = null, last = [];
+  async function build(){
+    if (built) return; built = true;
+    try {
+      const bin = Uint8Array.from(atob(BOARD2D_B64), c => c.charCodeAt(0));
+      const txt = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      const L = JSON.parse(txt);
+      el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="xMidYMid meet"><g transform="scale(1,-1)">
+        <rect x="${BX}" y="${BY}" width="${BW}" height="${BH}" fill="#0d3b22"/>
+        <g fill="#2f7d4a" stroke="#2f7d4a" opacity=".9">${L.GTL}</g>
+        <g fill="#c9a227" stroke="#c9a227">${L.GTS}</g>
+        <g fill="#f4f4f4" stroke="#f4f4f4">${L.GTO}</g>
+        <g id="hl2d"></g></g><g id="lb2d"></g></svg>`;
+      svg = el.querySelector('svg'); hlg = svg.querySelector('#hl2d');
+      wire();
+      all();
+      if (pending) { show(pending); pending = null; }
+    } catch(e){ el.innerHTML = '<div class="vload">2D view needs a current Chrome or Edge.</div>'; }
+  }
+  function setVB(x, y, w, h){
+    if (!el.clientWidth || !el.clientHeight) { vb = {x, y, w, h}; return; }
+    const r = el.clientWidth / el.clientHeight;
+    if (w / h < r) { const nw = h * r; x -= (nw - w) / 2; w = nw; } else { const nh = w / r; y -= (nh - h) / 2; h = nh; }
+    vb = {x, y, w, h};
+    svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+    const lw = Math.max(0.15, w / 700);
+    svg.querySelectorAll('#hl2d rect').forEach(r => r.setAttribute('stroke-width', lw * 2.2));
+    svg.querySelectorAll('#lb2d text').forEach(t => { t.setAttribute('font-size', Math.max(1.6, w / 45)); t.setAttribute('stroke-width', Math.max(0.3, w / 260)); });
+  }
+  // board coords (x right, y up) -> svg coords (y flipped)
+  function fitBox(x0, y0, x1, y1){ setVB(x0, -y1, x1 - x0, y1 - y0); }
+  function all(){ if (svg) fitBox(BX, BY, BX + BW, BY + BH); }
+  function show(refs){
+    last = refs;
+    if (!svg){ pending = refs; return; }
+    hlg.innerHTML = ''; const lb = svg.querySelector('#lb2d'); lb.innerHTML = '';
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = 0;
+    for (const r of refs){
+      const b = BOXES2D[r]; if (!b) continue; n++;
+      hlg.insertAdjacentHTML('beforeend', `<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" fill="#ff7a00" fill-opacity=".35" stroke="#ff7a00" rx=".6"/>`);
+      lb.insertAdjacentHTML('beforeend', `<text x="${(b[0]+b[2])/2}" y="${-b[3]-1}" text-anchor="middle" font-weight="700" fill="#fff" stroke="#ff7a00" paint-order="stroke" font-family="Segoe UI,Arial">${r}</text>`);
+      x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]);
+    }
+    if (!n) { all(); return; }
+    const w = Math.max(45, (x1 - x0) * 1.6), h = Math.max(30, (y1 - y0) * 1.6), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    fitBox(cx - w/2, cy - h/2, cx + w/2, cy + h/2);
+  }
+  function wire(){
+    let drag = null;
+    el.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, vb:{...vb}}; el.classList.add('drag'); el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', e => {
+      if (!drag) return; const k = vb.w / el.clientWidth;
+      vb.x = drag.vb.x - (e.clientX - drag.x) * k; vb.y = drag.vb.y - (e.clientY - drag.y) * k;
+      svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+    });
+    const end = () => { drag = null; el.classList.remove('drag'); };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('wheel', e => {
+      e.preventDefault();
+      const f = e.deltaY > 0 ? 1.2 : 1/1.2, rc = el.getBoundingClientRect();
+      const px = vb.x + (e.clientX - rc.left) / rc.width * vb.w, py = vb.y + (e.clientY - rc.top) / rc.height * vb.h;
+      const w = Math.min(500, Math.max(8, vb.w * f)), k = w / vb.w;
+      setVB(px - (px - vb.x) * k, py - (py - vb.y) * k, w, vb.h * k);
+    }, {passive:false});
+    new ResizeObserver(() => { if (vb && el.classList.contains('on')) setVB(vb.x, vb.y, vb.w, vb.h); }).observe(el);
+  }
+  function setMode(m){
+    const on = m === '2d';
+    el.classList.toggle('on', on);
+    $('#m2d').classList.toggle('on', on); $('#m3d').classList.toggle('on', !on);
+    $('#vTop').style.display = on ? 'none' : '';
+    $('#vnote').textContent = on
+      ? '2D: top side from PC00781 rev D Gerbers (copper, pads, silkscreen). Highlights from test-point data. Drag to pan, scroll to zoom.'
+      : '3D: PC00780.stp (standard board). Part locations: PC00781 rev D test-point data. 1U and reduced-height boards have different heatsinks and magnetics. Drag to rotate, scroll to zoom, right-drag to pan.';
+    store.set('pc780guide:view', m);
+    if (on) build().then(() => show(last));
+  }
+  $('#m2d').onclick = () => setMode('2d');
+  $('#m3d').onclick = () => setMode('3d');
+  setTimeout(() => setMode(store.get('pc780guide:view') || '3d'), 0);
+  return {show, all, setMode};
+})();
+
+/* ---------------- 3D viewer ---------------- */
+const V = (function(){
+  const el = $('#viewer');
+  let ready = false, waiters = [], renderer, scene, camera, controls, mesh, geom, baseCol, cellOf, nTri, labelGroup;
+  const M = BOARD_META, G = MASKS.G, X0 = MASKS.x0, Y0 = MASKS.y0;
+  const NY = Math.floor((378 - Y0)/G) + 1;
+  const maskCache = {};
+  function maskCells(ref){
+    if (maskCache[ref]) return maskCache[ref];
+    const set = new Set();
+    const m = MASKS.masks[ref];
+    if (m){
+      const bin = atob(m.b); const n = m.w*m.h;
+      for (let k=0;k<n;k++){ if ((bin.charCodeAt(k>>3) >> (7-(k&7))) & 1){ const i = m.i + Math.floor(k/m.h), j = m.j + (k % m.h); set.add(i*NY+j); } }
+    } else if (M.boxes[ref]){
+      const [x0,y0,x1,y1] = M.boxes[ref];
+      for (let i=Math.floor((x0-X0)/G); i<=Math.floor((x1-X0)/G); i++) for (let j=Math.floor((y0-Y0)/G); j<=Math.floor((y1-Y0)/G); j++) set.add(i*NY+j);
+    }
+    return (maskCache[ref] = set);
+  }
+  async function decode(){
+    const bin = Uint8Array.from(atob(BOARD_B64), c => c.charCodeAt(0));
+    const ds = new DecompressionStream('gzip');
+    const buf = await new Response(new Blob([bin]).stream().pipeThrough(ds)).arrayBuffer();
+    return buf;
+  }
+  async function init(){
+    if (!window.THREE){ $('#vload').textContent = '3D viewer could not start in this browser.'; return; }
+    let buf;
+    try { buf = await decode(); } catch(e){ $('#vload').textContent = '3D model needs a current Chrome or Edge.'; return; }
+    const nv = M.nv, nf = M.nf;
+    const q = new Uint16Array(buf, 0, nv*3);
+    const idxOff = nv*6; const idx = new Uint32Array(buf.slice(idxOff, idxOff + nf*12));
+    const pal = new Uint8Array(buf, idxOff + nf*12, nv);
+    const pos = new Float32Array(nv*3);
+    for (let i=0;i<nv;i++){ pos[3*i]=M.lo[0]+q[3*i]*M.sc[0]; pos[3*i+1]=M.lo[1]+q[3*i+1]*M.sc[1]; pos[3*i+2]=M.lo[2]+q[3*i+2]*M.sc[2]; }
+    baseCol = new Float32Array(nv*3);
+    for (let i=0;i<nv;i++){ const c = M.pal[pal[i]]; baseCol[3*i]=c[0]; baseCol[3*i+1]=c[1]; baseCol[3*i+2]=c[2]; }
+    geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.BufferAttribute(pos,3));
+    geom.setAttribute('color', new THREE.BufferAttribute(baseCol.slice(),3));
+    geom.setIndex(new THREE.BufferAttribute(idx,1));
+    geom.computeVertexNormals();
+    nTri = nf; cellOf = new Int32Array(nf); const zc = new Float32Array(nf);
+    for (let t=0;t<nf;t++){
+      const a=idx[3*t],b=idx[3*t+1],c=idx[3*t+2];
+      const x=(pos[3*a]+pos[3*b]+pos[3*c])/3, y=(pos[3*a+1]+pos[3*b+1]+pos[3*c+1])/3, z=(pos[3*a+2]+pos[3*b+2]+pos[3*c+2])/3;
+      zc[t]=z; cellOf[t] = z > 1.7 ? Math.floor((x-X0)/G)*NY + Math.floor((y-Y0)/G) : -1;
+    }
+    renderer = new THREE.WebGLRenderer({antialias:true});
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+    el.appendChild(renderer.domElement);
+    scene = new THREE.Scene(); scene.background = new THREE.Color(0x1b2430);
+    camera = new THREE.PerspectiveCamera(35, 1, 1, 5000); camera.up.set(0,0,1);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x404850, 0.75));
+    const dl = new THREE.DirectionalLight(0xffffff, 0.75); dl.position.set(-150, 260, 400); scene.add(dl);
+    const dl2 = new THREE.DirectionalLight(0xffffff, 0.3); dl2.position.set(300, -200, 200); scene.add(dl2);
+    mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({vertexColors:true, roughness:0.75, metalness:0.05}));
+    scene.add(mesh);
+    labelGroup = new THREE.Group(); scene.add(labelGroup);
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpacePanning = true;
+    new ResizeObserver(resize).observe(el); resize();
+    $('#vload').remove();
+    ready = true; waiters.forEach(f=>f()); waiters = [];
+    animate();
+  }
+  function resize(){ if (!renderer) return; const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w,h); camera.aspect = w/Math.max(1,h); camera.updateProjectionMatrix(); }
+  let anim = null;
+  function animate(){
+    requestAnimationFrame(animate);
+    if (anim){
+      const t = Math.min(1,(performance.now()-anim.t0)/650), e = t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.c0, anim.c1, e);
+      if (t>=1) anim = null;
+    }
+    controls.update(); renderer.render(scene, camera);
+  }
+  function flyTo(center, size, top){
+    const d = Math.max(110, size*2.6);
+    const p1 = top ? new THREE.Vector3(center.x, center.y-0.01, center.z + d*1.25) : new THREE.Vector3(center.x - d*0.35, center.y - d*0.75, center.z + d*0.85);
+    anim = {t0:performance.now(), p0:camera.position.clone(), p1, c0:controls.target.clone(), c1:center.clone()};
+  }
+  function boardView(top){ flyTo(new THREE.Vector3(96,184,0), top ? 330 : 400, top); }
+  function label(text){
+    const c = document.createElement('canvas'); const ctx = c.getContext('2d');
+    ctx.font = 'bold 44px Segoe UI, Arial'; const w = Math.ceil(ctx.measureText(text).width) + 28;
+    c.width = w; c.height = 64; ctx.font = 'bold 44px Segoe UI, Arial';
+    ctx.fillStyle = '#ff7a00'; roundRect(ctx,0,0,w,64,14); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(text, 14, 34);
+    const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:false, transparent:true, sizeAttenuation:false}));
+    sp.userData.aspect = w/64; sp.renderOrder = 10; return sp;
+  }
+  function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  let curRefs = [];
+  function highlight(refs, frame){
+    curRefs = refs;
+    const col = geom.attributes.color.array;
+    const dim = refs.length ? 0.45 : 1;
+    for (let i=0;i<col.length;i++) col[i] = baseCol[i]*dim;
+    const cells = new Set(); refs.forEach(r => maskCells(r).forEach(c => cells.add(c)));
+    const idx = geom.index.array;
+    if (cells.size){
+      for (let t=0;t<nTri;t++){
+        if (cellOf[t] >= 0 && cells.has(cellOf[t])){
+          for (let k=0;k<3;k++){ const v = idx[3*t+k]; col[3*v]=1.0; col[3*v+1]=0.48; col[3*v+2]=0.0; }
+        }
+      }
+    }
+    geom.attributes.color.needsUpdate = true;
+    while (labelGroup.children.length){ const o = labelGroup.children.pop(); if (o.material){ if (o.material.map) o.material.map.dispose(); o.material.dispose(); } if (o.geometry) o.geometry.dispose(); }
+    const box = new THREE.Box3();
+    for (const r of refs){
+      const b = M.boxes[r]; if (!b) continue;
+      const z = (MASKS.masks[r] && MASKS.masks[r].z) || b[4] || 3;
+      const cx = (b[0]+b[2])/2, cy = (b[1]+b[3])/2;
+      const sp = label(r); const hgt = 0.045; sp.scale.set(hgt*sp.userData.aspect, hgt, 1); sp.position.set(cx, cy, z + 9); labelGroup.add(sp);
+      const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(cx,cy,z+0.5), new THREE.Vector3(cx,cy,z+5.5)]);
+      labelGroup.add(new THREE.Line(g, new THREE.LineBasicMaterial({color:0xff7a00})));
+      const eg = new THREE.EdgesGeometry(new THREE.BoxGeometry(b[2]-b[0], b[3]-b[1], Math.max(1.5, z-1.6)));
+      const e = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({color:0xffb366})); e.position.set(cx, cy, 1.6 + Math.max(1.5, z-1.6)/2); labelGroup.add(e);
+      box.expandByPoint(new THREE.Vector3(b[0],b[1],0)); box.expandByPoint(new THREE.Vector3(b[2],b[3],z));
+    }
+    if (frame !== false){
+      if (box.isEmpty()) boardView(false);
+      else { const c = box.getCenter(new THREE.Vector3()); const s = box.getSize(new THREE.Vector3()); flyTo(c, Math.max(s.x, s.y, s.z), false); }
+    }
+  }
+  function chips(step){
+    const refs = step ? (step.hl||[]) : [];
+    const all = new Set();
+    (step && step.lines || []).forEach(l => (l.refdes||'').toUpperCase().replace(/[^A-Z0-9_ ,-]/g,' ').split(/[\s,]+/).forEach(t => { if (/^[A-Z]{1,3}_?[A-Z]*\d+[A-Z]?$/.test(t)) all.add(t.replace(/^JP_SAT\d$/,'JP_SAT').replace(/^HS(\d)$/,'H$1')); }));
+    refs.forEach(r => all.add(r));
+    const ch = [...all].map(r => (M.boxes[r] || BOXES2D[r]) ? `<button class="chip" data-ref="${r}" title="Zoom to ${r}">${r}</button>` : `<span class="chip no" title="${r} is not in the 3D / test-point data">${r} (no 3D)</span>`).join('');
+    $('#chips').innerHTML = ch;
+    $('#chips').querySelectorAll('button').forEach(b => b.onclick = () => focusRefs([b.dataset.ref]));
+  }
+  let lastStep = null;
+  function showStep(step){ lastStep = step; chips(step); D2.show(step.hl||[]); if (!ready) return; highlight(step.hl||[]); }
+  function focusRefs(refs){ D2.show(refs); if (!ready) return; highlight(refs.filter(r=>M.boxes[r])); }
+  $('#vFit').onclick = () => { if (!lastStep) return; D2.show(lastStep.hl||[]); if (ready) highlight(lastStep.hl||[]); };
+  $('#vAll').onclick = () => { D2.all(); if (ready) boardView(false); };
+  $('#vTop').onclick = () => { if (!ready) return; if (curRefs.length){ const b=new THREE.Box3(); curRefs.forEach(r=>{const x=M.boxes[r]; if(x){b.expandByPoint(new THREE.Vector3(x[0],x[1],0)); b.expandByPoint(new THREE.Vector3(x[2],x[3],x[4]));}}); if(!b.isEmpty()){ const s=b.getSize(new THREE.Vector3()); flyTo(b.getCenter(new THREE.Vector3()), Math.max(s.x,s.y), true); return; } } boardView(true); };
+  $('#vFind').addEventListener('keydown', e => { if (e.key !== 'Enter') return; const r = e.target.value.trim().toUpperCase(); if (M.boxes[r] || BOXES2D[r]) focusRefs([r]); else { e.target.value = ''; e.target.placeholder = r + ' not found'; } });
+  function whenReady(f){ if (ready) f(); else waiters.push(f); }
+  init().then(() => { if (lastStep) showStep(lastStep); else boardView(false); });
+  return {showStep, focusRefs, whenReady};
+})();
+
+renderHome();
+const h = decodeURIComponent(location.hash.slice(1));
+if (h && BYSKU[h]) openSku(h);
+window.addEventListener('hashchange', () => { const k = decodeURIComponent(location.hash.slice(1)); if (k && BYSKU[k] && (!cur || cur.sku !== k)) openSku(k); else if (!k) showHome(); });
+})();
+</script>
+</body>
+</html>
