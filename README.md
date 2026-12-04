@@ -5,8 +5,11 @@ Pick the final SKU (PC00780-XXXX). The guide shows the base board to start from,
 what to do, every part with ref des / PN / qty / what is on the base board now, and the parts highlighted on the 3D board.
 Progress is saved per SKU + serial number on that PC. "Print traveler" gives a paper checklist with sign-off lines.
 
-- **3D / 2D toggle** (top-left of the viewer). 2D is the top side drawn from the PC00781 rev D Gerbers: copper, pads and
-  silkscreen with ref des text, with the step's parts boxed in orange. Drag to pan, scroll to zoom. The choice is remembered.
+- **3D / 2D toggle** (top-left of the viewer). 2D is a flat top view: copper, pads and silkscreen from the PC00781 rev D
+  Gerbers, with the part bodies from PC00780.stp rendered straight down on top. Small SMT parts the STEP leaves out are
+  drawn over their pads. The step's parts are boxed in orange and labelled with the new value (e.g. `R120 · 95.3K`,
+  `K1 · remove`). **Parts: solid / see-through / off** lets the tech look under heatsinks and big parts.
+  Drag to pan, scroll to zoom. The choice is remembered.
 - **Report issue** on any step logs a problem (text + name, tied to SKU, S/N and step). **Issue log** lists everything
   logged on that PC and exports a CSV for Engineering. Logged issues also print on the traveler.
 

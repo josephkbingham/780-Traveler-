@@ -178,6 +178,7 @@ table.parts .was{color:var(--muted);font-size:12px}
     <div class="vbar">
       <span class="seg"><button id="m3d" class="on" title="3D model">3D</button><button id="m2d" title="2D assembly view (top side)">2D</button></span>
       <button id="vFit" title="Zoom to this step's parts">Zoom to step</button>
+      <button id="vParts" title="Show part bodies solid, see-through, or hide them" style="display:none">Parts: solid</button>
       <button id="vAll" title="Show the whole board">Whole board</button>
       <button id="vTop" title="Look straight down">Top view</button>
       <span class="sp"></span>
@@ -205,6 +206,7 @@ const MASKS = /*MASKS*/;
 const BOARD_B64 = "/*BOARD*/";
 const BOARD2D_B64 = "/*BOARD2D*/";
 const BOXES2D = /*BOXES2D*/;
+const PARTS2D = /*PARTS2D*/;
 </script>
 <script>
 (function(){
@@ -377,6 +379,22 @@ $('#btnPrint').onclick = () => {
   window.print();
 };
 
+/* short value per ref des for labels, e.g. R120 -> 205K, K1 -> remove */
+function stepVals(step){
+  const v = {};
+  for (const l of (step && step.lines) || []){
+    if (l.status === 'not_on_bom') continue;
+    const d = l.desc || ''; let val = '';
+    let m = d.match(/^Res[^,]*,\s*([\d.]+\s*[KkMm]?)(?=[\s,]|Ohm)/i); if (m) val = m[1].replace(/\s/g,'').toUpperCase();
+    if (!val && (m = d.match(/CAP[^,]*,\s*([\d.]+\s*[pnu]?F)/i))) val = m[1].replace(/\s/g,'');
+    if (!val && /^IC/i.test(d)) val = (l.pn || '');
+    if (l.action === 'remove') val = 'remove';
+    if (l.action === 'cut') val = 'cut';
+    if (!val && l.verb === 'Install shunt') val = 'shunt';
+    for (const r of l.hl || []) if (val && !v[r]) v[r] = val;
+  }
+  return v;
+}
 /* ---------------- 2D assembly view (Gerber top copper + mask + silkscreen) ---------------- */
 const D2 = (function(){
   const el = $('#v2d'); const NS = 'http://www.w3.org/2000/svg';
@@ -391,10 +409,12 @@ const D2 = (function(){
       el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="xMidYMid meet"><g transform="scale(1,-1)">
         <rect x="${BX}" y="${BY}" width="${BW}" height="${BH}" fill="#0d3b22"/>
         <g fill="#2f7d4a" stroke="#2f7d4a" opacity=".9">${L.GTL}</g>
-        <g fill="#c9a227" stroke="#c9a227">${L.GTS}</g>
-        <g fill="#f4f4f4" stroke="#f4f4f4">${L.GTO}</g>
-        <g id="hl2d"></g></g><g id="lb2d"></g></svg>`;
+        <g fill="#c9a227" stroke="#c9a227">${L.GTS}</g></g>
+        <image id="parts2d" href="${PARTS2D.src}" x="${PARTS2D.x0}" y="${-PARTS2D.y1}" width="${PARTS2D.x1-PARTS2D.x0}" height="${PARTS2D.y1-PARTS2D.y0}" preserveAspectRatio="none"/>
+        <g transform="scale(1,-1)"><g id="silk2d" fill="#f4f4f4" stroke="#f4f4f4">${L.GTO}</g>
+        <g id="body2d"></g><g id="hl2d"></g></g><g id="lb2d"></g></svg>`;
       svg = el.querySelector('svg'); hlg = svg.querySelector('#hl2d');
+      applyParts();
       wire();
       all();
       if (pending) { show(pending); pending = null; }
@@ -413,19 +433,45 @@ const D2 = (function(){
   // board coords (x right, y up) -> svg coords (y flipped)
   function fitBox(x0, y0, x1, y1){ setVB(x0, -y1, x1 - x0, y1 - y0); }
   function all(){ if (svg) fitBox(BX, BY, BX + BW, BY + BH); }
-  function show(refs){
-    last = refs;
+  let partsMode = store.get('pc780guide:parts2d') || 0;   // 0 solid, 1 see-through, 2 off
+  const PM = ['Parts: solid', 'Parts: see-through', 'Parts: off'];
+  function applyParts(){
+    $('#vParts').textContent = PM[partsMode];
+    if (!svg) return;
+    const im = svg.querySelector('#parts2d');
+    im.style.display = partsMode === 2 ? 'none' : '';
+    im.setAttribute('opacity', partsMode === 1 ? 0.4 : 1);
+    svg.querySelector('#silk2d').setAttribute('opacity', partsMode === 0 ? 0.55 : 1);
+    show(last);
+  }
+  $('#vParts').onclick = () => { partsMode = (partsMode + 1) % 3; store.set('pc780guide:parts2d', partsMode); applyParts(); };
+  let lastVals = {};
+  function show(refs, vals, keepView){
+    last = refs; if (vals) lastVals = vals; vals = vals || lastVals;
     if (!svg){ pending = refs; return; }
     hlg.innerHTML = ''; const lb = svg.querySelector('#lb2d'); lb.innerHTML = '';
+    const bodies = svg.querySelector('#body2d'); bodies.innerHTML = '';
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = 0;
     for (const r of refs){
       const b = BOXES2D[r]; if (!b) continue; n++;
-      hlg.insertAdjacentHTML('beforeend', `<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" fill="#ff7a00" fill-opacity=".35" stroke="#ff7a00" rx=".6"/>`);
-      lb.insertAdjacentHTML('beforeend', `<text x="${(b[0]+b[2])/2}" y="${-b[3]-1}" text-anchor="middle" font-weight="700" fill="#fff" stroke="#ff7a00" paint-order="stroke" font-family="Segoe UI,Arial">${r}</text>`);
+      // parts the 3D model leaves out (small SMT, ICs): draw a body over the pads so the tech sees a part
+      const z = MASKS.masks[r] ? MASKS.masks[r].z : (BOARD_META.boxes[r] ? BOARD_META.boxes[r][4] : 0);
+      if (z < 2.3 && partsMode !== 2){
+        const bx0 = b[0]+0.95, by0 = b[1]+0.95, bx1 = b[2]-0.95, by1 = b[3]-0.95, w = bx1-bx0, h = by1-by0;
+        const two = (r[0]==='R'||r[0]==='C') && w > 0 && h > 0;
+        bodies.insertAdjacentHTML('beforeend', `<rect x="${bx0}" y="${by0}" width="${Math.max(w,0.8)}" height="${Math.max(h,0.8)}" rx=".25" fill="${r[0]==='C'?'#b8875a':'#1f1f1f'}" stroke="#d9d9d9" stroke-width=".12"/>` +
+          (two ? (w >= h
+            ? `<rect x="${bx0}" y="${by0}" width="${w*0.22}" height="${h}" fill="#cfcfcf"/><rect x="${bx1-w*0.22}" y="${by0}" width="${w*0.22}" height="${h}" fill="#cfcfcf"/>`
+            : `<rect x="${bx0}" y="${by0}" width="${w}" height="${h*0.22}" fill="#cfcfcf"/><rect x="${bx0}" y="${by1-h*0.22}" width="${w}" height="${h*0.22}" fill="#cfcfcf"/>`) : ''));
+      }
+      hlg.insertAdjacentHTML('beforeend', `<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" fill="#ff7a00" fill-opacity=".18" stroke="#ff7a00" rx=".6"/>`);
+      const t = vals[r] ? `${r} \u00b7 ${vals[r]}` : r;
+      lb.insertAdjacentHTML('beforeend', `<text x="${(b[0]+b[2])/2}" y="${-b[3]-1}" text-anchor="middle" font-weight="700" fill="#fff" stroke="#ff7a00" paint-order="stroke" font-family="Segoe UI,Arial">${esc(t)}</text>`);
       x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]);
     }
+    if (keepView === undefined && arguments.length === 1 && vb) { setVB(vb.x, vb.y, vb.w, vb.h); return; }
     if (!n) { all(); return; }
-    const w = Math.max(45, (x1 - x0) * 1.6), h = Math.max(30, (y1 - y0) * 1.6), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const w = Math.max(70, (x1 - x0) * 1.6), h = Math.max(45, (y1 - y0) * 1.6), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     fitBox(cx - w/2, cy - h/2, cx + w/2, cy + h/2);
   }
   function wire(){
@@ -452,11 +498,12 @@ const D2 = (function(){
     el.classList.toggle('on', on);
     $('#m2d').classList.toggle('on', on); $('#m3d').classList.toggle('on', !on);
     $('#vTop').style.display = on ? 'none' : '';
+    $('#vParts').style.display = on ? '' : 'none';
     $('#vnote').textContent = on
-      ? '2D: top side from PC00781 rev D Gerbers (copper, pads, silkscreen). Highlights from test-point data. Drag to pan, scroll to zoom.'
+      ? '2D: flat top view. Parts from PC00780.stp, board art from PC00781 rev D Gerbers. Small parts the model leaves out are drawn over their pads. Drag to pan, scroll to zoom.'
       : '3D: PC00780.stp (standard board). Part locations: PC00781 rev D test-point data. 1U and reduced-height boards have different heatsinks and magnetics. Drag to rotate, scroll to zoom, right-drag to pan.';
     store.set('pc780guide:view', m);
-    if (on) build().then(() => show(last));
+    if (on) build().then(() => show(last, null, false));
   }
   $('#m2d').onclick = () => setMode('2d');
   $('#m3d').onclick = () => setMode('3d');
@@ -603,9 +650,9 @@ const V = (function(){
     $('#chips').querySelectorAll('button').forEach(b => b.onclick = () => focusRefs([b.dataset.ref]));
   }
   let lastStep = null;
-  function showStep(step){ lastStep = step; chips(step); D2.show(step.hl||[]); if (!ready) return; highlight(step.hl||[]); }
-  function focusRefs(refs){ D2.show(refs); if (!ready) return; highlight(refs.filter(r=>M.boxes[r])); }
-  $('#vFit').onclick = () => { if (!lastStep) return; D2.show(lastStep.hl||[]); if (ready) highlight(lastStep.hl||[]); };
+  function showStep(step){ lastStep = step; chips(step); D2.show(step.hl||[], stepVals(step)); if (!ready) return; highlight(step.hl||[]); }
+  function focusRefs(refs){ D2.show(refs, lastStep ? stepVals(lastStep) : {}); if (!ready) return; highlight(refs.filter(r=>M.boxes[r])); }
+  $('#vFit').onclick = () => { if (!lastStep) return; D2.show(lastStep.hl||[], stepVals(lastStep)); if (ready) highlight(lastStep.hl||[]); };
   $('#vAll').onclick = () => { D2.all(); if (ready) boardView(false); };
   $('#vTop').onclick = () => { if (!ready) return; if (curRefs.length){ const b=new THREE.Box3(); curRefs.forEach(r=>{const x=M.boxes[r]; if(x){b.expandByPoint(new THREE.Vector3(x[0],x[1],0)); b.expandByPoint(new THREE.Vector3(x[2],x[3],x[4]));}}); if(!b.isEmpty()){ const s=b.getSize(new THREE.Vector3()); flyTo(b.getCenter(new THREE.Vector3()), Math.max(s.x,s.y), true); return; } } boardView(true); };
   $('#vFind').addEventListener('keydown', e => { if (e.key !== 'Enter') return; const r = e.target.value.trim().toUpperCase(); if (M.boxes[r] || BOXES2D[r]) focusRefs([r]); else { e.target.value = ''; e.target.placeholder = r + ' not found'; } });

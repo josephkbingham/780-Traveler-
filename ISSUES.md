@@ -25,6 +25,7 @@ Generated 2026-12-02 from the Oracle ref des BOMs, the mod catalog and the WI re
 | G09 | INFO | Part locations come from PC00781 rev D test-point (IPC-356) data and Gerbers; ERP base boards use PCB PC00781-05 rev C. | 2D/3D highlights assume rev D locations. | Engineering: confirm rev C and rev D share placement. |
 | G10 | INFO | Z10 / Z11 (120/240 V circuit, WI00320) are not in the test-point data. | Shown as "no 3D" chips; no highlight. | - |
 | G11 | INFO | 3D model is PC00780.stp (standard 4.2 kVA board). 1U and reduced-height boards have different heatsinks and magnetics. | Note shown under the viewer. | - |
+| G12 | INFO | Most small SMT parts (0805 R/C, SOIC ICs) are not in PC00780.stp. | 2D flat view draws a body over the pads with the new value for highlighted parts; 3D shows the pad area only. | Optional: export a STEP with all SMT bodies for a better view. |
 
 ## By SKU
 
