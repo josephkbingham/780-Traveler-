@@ -22,10 +22,11 @@ Generated 2026-12-02 from the Oracle ref des BOMs, the mod catalog and the WI re
 | G06 | OPEN | 16 SKUs are not in the mod matrix; their mods were inferred from the BOM: 3074, 3037, 3016, 3040, 3061, 3032, 3072, 3008, 3073, 3048, 4045, 3030, 4028, 4059, 3051, 3076. | Start step says so; BOM lines no mod explains are listed as "BOM changes". | Engineering: review and add to PC00780_Mod_Structure.xlsx. |
 | G07 | OPEN | 122 PC00780 SKUs have no Oracle ref des BOM in the review folder (see list below). | Listed in the app as not available. | Export the Oracle "BOM Reference Designator" report, drop it in Oracle BOM\, rebuild. |
 | G08 | INFO | PC00780-5000 and PC00780-6000 are full builds from bare PCB PC00781-05, not conversions. | Listed under full builds; tech uses WI00435 / WI00440. | - |
-| G09 | INFO | Part locations come from PC00781 rev D test-point (IPC-356) data and Gerbers; ERP base boards use PCB PC00781-05 rev C. | 2D/3D highlights assume rev D locations. | Engineering: confirm rev C and rev D share placement. |
-| G10 | INFO | Z10 / Z11 (120/240 V circuit, WI00320) are not in the test-point data. | Shown as "no 3D" chips; no highlight. | - |
-| G11 | INFO | 3D model is PC00780.stp (standard 4.2 kVA board). 1U and reduced-height boards have different heatsinks and magnetics. | Note shown under the viewer. | - |
-| G12 | INFO | Most small SMT parts (0805 R/C, SOIC ICs) are not in PC00780.stp. | 2D flat view draws a body over the pads with the new value for highlighted parts; 3D shows the pad area only. | Optional: export a STEP with all SMT bodies for a better view. |
+| G09 | INFO | Board views use the Altium model of PC00781-05 rev B (every part) and the PC00781 rev D Gerbers / test-point data. ERP base boards use PC00781-05 rev C. | Part positions agree between the rev B model and rev D test-point data (median offset 0 mm over 1,120 parts). | Engineering: confirm rev C matches rev B/D placement. |
+| G10 | INFO | Most SMT parts (927 of 1,129) are on the BOTTOM side, including the R120 / R67 / R194 / THD / charger resistors. | Guide shows a Side column, a "flip the board" banner, and switches the 2D/3D view to the bottom automatically. | Consider adding side to the WIs. |
+| G11 | INFO | Z10 / Z11 (120/240 V circuit, WI00320) are not in the board model or test-point data. | Listed as "not located"; no highlight. | Engineering: add their location to WI00320. |
+| G12 | OPEN | BOM ref des R_C187 / C_R187 (THD 4 on 3020, 3032, 3040) do not exist in the rev B / rev D board data. | View points at C187 / R187; flagged on the step. | Engineering: confirm footprint names on the rev C board and fix the BOM. |
+| G13 | INFO | Shunt headers J13 / J14 / J15 / J26 / J28 and QD tabs J41 / J42 have no 3D body in the model. | Drawn as an outline box in 3D and a dark block in 2D. | - |
 
 ## By SKU
 
@@ -194,6 +195,7 @@ Review issues: I-01 (P1), I-04 (P1), I-13 (P3)
 
 | Step | Where | Issue |
 |---|---|---|
+| 2 | Input THD tuning: THD 4 | BOM ref des R_C187 / C_R187 are not on the rev B / rev D board data. The view points at C187 / R187. Confirm the footprint names with Engineering. |
 | 5 | Fit L4 | Catalog status 'new': no WI step behind this change yet; built from the BOM / Mods tab. |
 | 10 | Labels | No LA00016 / LA00294 on this BOM (issue I-40). |
 | - | Labels | No label line on this BOM; board leaves with the base PN label. |
@@ -240,6 +242,7 @@ Review issues: I-07 (P2), I-17 (P1), I-24 (P2), I-34 (P2)
 
 | Step | Where | Issue |
 |---|---|---|
+| 2 | Input THD tuning: THD 4 | BOM ref des R_C187 / C_R187 are not on the rev B / rev D board data. The view points at C187 / R187. Confirm the footprint names with Engineering. |
 | 5 | Fit L4 | Catalog status 'new': no WI step behind this change yet; built from the BOM / Mods tab. |
 | 7 | Heatsink fans: 2 fans | Catalog status 'new': no WI step behind this change yet; built from the BOM / Mods tab. |
 | 11 | Labels | No LA00016 / LA00294 on this BOM (issue I-40). |

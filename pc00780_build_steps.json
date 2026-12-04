@@ -45,7 +45,10 @@
      "value": "5",
      "title": "Battery voltage (R120): 5 x 12 V (60 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -539,7 +542,10 @@
      "value": "THD3",
      "title": "Input THD tuning: THD 3",
      "why": "Input THD tuning by power level",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -592,7 +598,10 @@
      "value": "4",
      "title": "Battery voltage (R120): 4 x 12 V (48 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -1027,7 +1036,10 @@
      "value": "7",
      "title": "Battery voltage (R120): 7 x 12 V (84 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -1428,7 +1440,10 @@
      "value": "THD3",
      "title": "Input THD tuning: THD 3",
      "why": "Input THD tuning by power level",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -1481,7 +1496,10 @@
      "value": "1K05",
      "title": "Power level (R67): 1.05 kW",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -1515,7 +1533,10 @@
      "value": "3",
      "title": "Battery voltage (R120): 3 x 12 V (36 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -1956,7 +1977,10 @@
      "value": "6",
      "title": "Battery voltage (R120): 6 x 12 V (72 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -2352,7 +2376,10 @@
      "value": "6",
      "title": "Battery voltage (R120): 6 x 12 V (72 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -2846,7 +2873,10 @@
      "value": "7",
      "title": "Battery voltage (R120): 7 x 12 V (84 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -3326,7 +3356,11 @@
      "value": "THD4",
      "title": "Input THD tuning: THD 4",
      "why": "Input THD tuning by power level",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Fit the new part at each empty location below.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -3420,7 +3454,7 @@
       },
       {
        "action": "install",
-       "refdes": "R_C187",
+       "refdes": "C187",
        "pn": "4800098",
        "qty": "1",
        "uom": "EA",
@@ -3428,9 +3462,13 @@
        "status": "bom",
        "note": "",
        "bom_refdes": "R_C187",
-       "was": [],
+       "was": [
+        "C187: CAP, 0.10uF 20%, 50V, X7R, SMT 0805 (620104)"
+       ],
        "verb": "Install",
-       "hl": []
+       "hl": [
+        "C187"
+       ]
       },
       {
        "action": "install",
@@ -3452,7 +3490,7 @@
       },
       {
        "action": "install",
-       "refdes": "C_R187",
+       "refdes": "R187",
        "pn": "620104",
        "qty": "1",
        "uom": "EA",
@@ -3462,7 +3500,9 @@
        "bom_refdes": "C_R187",
        "was": [],
        "verb": "Install",
-       "hl": []
+       "hl": [
+        "R187"
+       ]
       },
       {
        "action": "cut",
@@ -3502,7 +3542,9 @@
        ]
       }
      ],
-     "flags": [],
+     "flags": [
+      "BOM ref des R_C187 / C_R187 are not on the rev B / rev D board data. The view points at C187 / R187. Confirm the footprint names with Engineering."
+     ],
      "hl": [
       "R23",
       "R39",
@@ -3521,7 +3563,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -4046,7 +4091,10 @@
      "value": "6",
      "title": "Battery voltage (R120): 6 x 12 V (72 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -4510,7 +4558,10 @@
      "value": "THD3",
      "title": "Input THD tuning: THD 3",
      "why": "Input THD tuning by power level",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -4563,7 +4614,10 @@
      "value": "4",
      "title": "Battery voltage (R120): 4 x 12 V (48 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -5127,7 +5181,10 @@
      "value": "9-PB",
      "title": "Battery voltage (R120): 9 x 12 V (108 V) lead",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -5758,7 +5815,10 @@
      "value": "6",
      "title": "Battery voltage (R120): 6 x 12 V (72 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -6416,7 +6476,11 @@
      "value": "THD4",
      "title": "Input THD tuning: THD 4",
      "why": "Input THD tuning by power level",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Fit the new part at each empty location below.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -6510,7 +6574,7 @@
       },
       {
        "action": "install",
-       "refdes": "R_C187",
+       "refdes": "C187",
        "pn": "4800098",
        "qty": "1",
        "uom": "EA",
@@ -6518,9 +6582,13 @@
        "status": "bom",
        "note": "",
        "bom_refdes": "R_C187",
-       "was": [],
+       "was": [
+        "C187: CAP, 0.10uF 20%, 50V, X7R, SMT 0805 (620104)"
+       ],
        "verb": "Install",
-       "hl": []
+       "hl": [
+        "C187"
+       ]
       },
       {
        "action": "install",
@@ -6542,7 +6610,7 @@
       },
       {
        "action": "install",
-       "refdes": "C_R187",
+       "refdes": "R187",
        "pn": "620104",
        "qty": "1",
        "uom": "EA",
@@ -6552,7 +6620,9 @@
        "bom_refdes": "C_R187",
        "was": [],
        "verb": "Install",
-       "hl": []
+       "hl": [
+        "R187"
+       ]
       },
       {
        "action": "cut",
@@ -6592,7 +6662,9 @@
        ]
       }
      ],
-     "flags": [],
+     "flags": [
+      "BOM ref des R_C187 / C_R187 are not on the rev B / rev D board data. The view points at C187 / R187. Confirm the footprint names with Engineering."
+     ],
      "hl": [
       "R23",
       "R39",
@@ -6611,7 +6683,10 @@
      "value": "6",
      "title": "Battery voltage (R120): 6 x 12 V (72 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -7124,7 +7199,10 @@
      "value": "9-PB",
      "title": "Battery voltage (R120): 9 x 12 V (108 V) lead",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -8013,7 +8091,10 @@
      "value": "THD3",
      "title": "Input THD tuning: THD 3",
      "why": "Input THD tuning by power level",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -8066,7 +8147,10 @@
      "value": "5",
      "title": "Battery voltage (R120): 5 x 12 V (60 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -8325,8 +8409,8 @@
        "bom_refdes": "R278, R279"
       },
       {
-       "action": "install",
-       "verb": "Install",
+       "action": "replace",
+       "verb": "Replace",
        "refdes": "R_C187",
        "pn": "4800098",
        "qty": "1",
@@ -8334,8 +8418,12 @@
        "desc": "Res, 232.0K 1%, 1/4W, SMT 0805",
        "status": "bom",
        "note": "",
-       "was": [],
-       "hl": [],
+       "was": [
+        "C187: CAP, 0.10uF 20%, 50V, X7R, SMT 0805 (620104)"
+       ],
+       "hl": [
+        "C187"
+       ],
        "bom_refdes": "R_C187"
       }
      ],
@@ -8343,6 +8431,7 @@
       "Not covered by a mod in the catalog. Engineering may want to add a mod for these."
      ],
      "hl": [
+      "C187",
       "R187",
       "R277",
       "R278",
@@ -8390,7 +8479,9 @@
        "status": "bom",
        "note": "",
        "was": [],
-       "hl": [],
+       "hl": [
+        "R187"
+       ],
        "bom_refdes": "C_R187"
       }
      ],
@@ -8398,7 +8489,8 @@
       "Not covered by a mod in the catalog. Engineering may want to add a mod for these."
      ],
      "hl": [
-      "C187"
+      "C187",
+      "R187"
      ],
      "n": 8
     },
@@ -8572,11 +8664,11 @@
       "L4",
       "R1",
       "R2",
+      "C187",
       "R187",
       "R277",
       "R278",
       "R279",
-      "C187",
       "K3",
       "K5",
       "J13",
@@ -8638,7 +8730,10 @@
      "value": "9-LI",
      "title": "Battery voltage (R120): 108 V lithium",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -8997,7 +9092,10 @@
      "value": "5",
      "title": "Battery voltage (R120): 5 x 12 V (60 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -9388,7 +9486,10 @@
      "value": "THD1",
      "title": "Input THD tuning: THD 1",
      "why": "Input THD tuning by power level",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -9539,7 +9640,10 @@
      "value": "1K05",
      "title": "Power level (R67): 1.05 kW",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -9573,7 +9677,10 @@
      "value": "4",
      "title": "Battery voltage (R120): 4 x 12 V (48 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -10491,7 +10598,10 @@
      "value": "1K05",
      "title": "Power level (R67): 1.05 kW",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -10525,7 +10635,10 @@
      "value": "3",
      "title": "Battery voltage (R120): 3 x 12 V (36 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -11071,7 +11184,10 @@
      "value": "1K05",
      "title": "Power level (R67): 1.05 kW",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -11105,7 +11221,10 @@
      "value": "7",
      "title": "Battery voltage (R120): 7 x 12 V (84 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -11600,7 +11719,10 @@
      "value": "THD1",
      "title": "Input THD tuning: THD 1",
      "why": "Input THD tuning by power level",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -11751,7 +11873,10 @@
      "value": "1K05",
      "title": "Power level (R67): 1.05 kW",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -11785,7 +11910,10 @@
      "value": "4",
      "title": "Battery voltage (R120): 4 x 12 V (48 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -12224,7 +12352,10 @@
      "value": "THD3",
      "title": "Input THD tuning: THD 3",
      "why": "Input THD tuning by power level",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -12277,7 +12408,10 @@
      "value": "1K05",
      "title": "Power level (R67): 1.05 kW",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -12311,7 +12445,10 @@
      "value": "4",
      "title": "Battery voltage (R120): 4 x 12 V (48 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -12728,7 +12865,10 @@
      "value": "1K05",
      "title": "Power level (R67): 1.05 kW",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -12762,7 +12902,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -13226,7 +13369,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -13395,7 +13541,9 @@
        "bom_refdes": "SEE WI00320",
        "was": [],
        "verb": "Install",
-       "hl": []
+       "hl": [
+        "R334"
+       ]
       },
       {
        "action": "replace",
@@ -13494,6 +13642,7 @@
      "hl": [
       "U14",
       "U21",
+      "R334",
       "R21",
       "R262",
       "U25",
@@ -13636,6 +13785,7 @@
      "hl": [
       "U14",
       "U21",
+      "R334",
       "R21",
       "R262",
       "U25",
@@ -13735,6 +13885,7 @@
       "J44",
       "U14",
       "U21",
+      "R334",
       "R21",
       "R262",
       "U25",
@@ -13870,7 +14021,10 @@
      "value": "6",
      "title": "Battery voltage (R120): 6 x 12 V (72 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -14461,7 +14615,10 @@
      "value": "THD3",
      "title": "Input THD tuning: THD 3",
      "why": "Input THD tuning by power level",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -14514,7 +14671,10 @@
      "value": "1K05",
      "title": "Power level (R67): 1.05 kW",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -14548,7 +14708,10 @@
      "value": "5",
      "title": "Battery voltage (R120): 5 x 12 V (60 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -15007,7 +15170,10 @@
      "value": "THD3",
      "title": "Input THD tuning: THD 3",
      "why": "Input THD tuning by power level",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -15060,7 +15226,10 @@
      "value": "4",
      "title": "Battery voltage (R120): 4 x 12 V (48 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -15634,7 +15803,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -15668,7 +15840,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -15936,7 +16111,9 @@
        "bom_refdes": "SEE WI00320",
        "was": [],
        "verb": "Install",
-       "hl": []
+       "hl": [
+        "R334"
+       ]
       },
       {
        "action": "replace",
@@ -16035,6 +16212,7 @@
      "hl": [
       "U14",
       "U21",
+      "R334",
       "R21",
       "R262",
       "U25",
@@ -16100,6 +16278,7 @@
      "hl": [
       "U14",
       "U21",
+      "R334",
       "R21",
       "R262",
       "U25",
@@ -16220,6 +16399,7 @@
       "H2",
       "U14",
       "U21",
+      "R334",
       "R21",
       "R262",
       "U25",
@@ -16298,7 +16478,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -16332,7 +16515,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -16744,7 +16930,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -16778,7 +16967,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -17288,7 +17480,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -17322,7 +17517,10 @@
      "value": "9-PB",
      "title": "Battery voltage (R120): 9 x 12 V (108 V) lead",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -17909,7 +18107,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -17943,7 +18144,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -18400,7 +18604,10 @@
      "value": "7",
      "title": "Battery voltage (R120): 7 x 12 V (84 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -18886,7 +19093,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -18920,7 +19130,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -19482,7 +19695,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -19516,7 +19732,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -20035,7 +20254,10 @@
      "value": "9-PB",
      "title": "Battery voltage (R120): 9 x 12 V (108 V) lead",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -20522,7 +20744,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -20556,7 +20781,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -21095,12 +21323,12 @@
        "was": [],
        "verb": "Cut trace",
        "hl": [
-        "JP_SAT"
+        "JP_SAT1"
        ]
       },
       {
        "action": "install",
-       "refdes": "JP_SAT",
+       "refdes": "JP_SAT2",
        "pn": "480000",
        "qty": "1",
        "uom": "EA",
@@ -21110,7 +21338,9 @@
        "bom_refdes": "JP_SAT2",
        "was": [],
        "verb": "Install",
-       "hl": []
+       "hl": [
+        "JP_SAT2"
+       ]
       }
      ],
      "flags": [],
@@ -21118,7 +21348,8 @@
       "K5",
       "J41",
       "J42",
-      "JP_SAT"
+      "JP_SAT1",
+      "JP_SAT2"
      ],
      "post_ict": false,
      "n": 2
@@ -21129,7 +21360,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -21163,7 +21397,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -21506,7 +21743,8 @@
       "K5",
       "J41",
       "J42",
-      "JP_SAT",
+      "JP_SAT1",
+      "JP_SAT2",
       "R67",
       "R120",
       "R1",
@@ -21575,7 +21813,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -21609,7 +21850,10 @@
      "value": "7",
      "title": "Battery voltage (R120): 7 x 12 V (84 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -22186,7 +22430,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -22220,7 +22467,10 @@
      "value": "12",
      "title": "Battery voltage (R120): 12 x 12 V (144 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -22540,7 +22790,9 @@
        "bom_refdes": "SEE WI00320",
        "was": [],
        "verb": "Install",
-       "hl": []
+       "hl": [
+        "R334"
+       ]
       },
       {
        "action": "replace",
@@ -22639,6 +22891,7 @@
      "hl": [
       "U14",
       "U21",
+      "R334",
       "R21",
       "R262",
       "U25",
@@ -22704,6 +22957,7 @@
      "hl": [
       "U14",
       "U21",
+      "R334",
       "R21",
       "R262",
       "U25",
@@ -22809,6 +23063,7 @@
       "H2",
       "U14",
       "U21",
+      "R334",
       "R21",
       "R262",
       "U25",
@@ -23027,12 +23282,12 @@
        "was": [],
        "verb": "Cut trace",
        "hl": [
-        "JP_SAT"
+        "JP_SAT1"
        ]
       },
       {
        "action": "install",
-       "refdes": "JP_SAT",
+       "refdes": "JP_SAT2",
        "pn": "480000",
        "qty": "1",
        "uom": "EA",
@@ -23042,7 +23297,9 @@
        "bom_refdes": "JP_SAT2",
        "was": [],
        "verb": "Install",
-       "hl": []
+       "hl": [
+        "JP_SAT2"
+       ]
       }
      ],
      "flags": [],
@@ -23050,7 +23307,8 @@
       "K5",
       "J41",
       "J42",
-      "JP_SAT"
+      "JP_SAT1",
+      "JP_SAT2"
      ],
      "post_ict": false,
      "n": 3
@@ -23061,7 +23319,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -23095,7 +23356,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -23129,7 +23393,10 @@
      "value": "4A",
      "title": "Charger current (R134): 4 A",
      "why": "Charger current (R134)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -23460,7 +23727,8 @@
       "K5",
       "J41",
       "J42",
-      "JP_SAT",
+      "JP_SAT1",
+      "JP_SAT2",
       "R67",
       "R120",
       "R134",
@@ -23654,7 +23922,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -23688,7 +23959,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -24184,7 +24458,10 @@
      "value": "4K2",
      "title": "Power level (R67): 4.2 kVA",
      "why": "Power level (R67)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -24218,7 +24495,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -24719,7 +24999,10 @@
      "value": "4",
      "title": "Battery voltage (R120): 4 x 12 V (48 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -24942,7 +25225,10 @@
      "value": "7",
      "title": "Battery voltage (R120): 7 x 12 V (84 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",
@@ -25165,7 +25451,10 @@
      "value": "8",
      "title": "Battery voltage (R120): 8 x 12 V (96 V)",
      "why": "Battery voltage set (R120 / R287 by battery count)",
-     "how": [],
+     "how": [
+      "At each location below, remove the part that is on the board now and solder in the new part.",
+      "Check the new part number and value against the table before soldering."
+     ],
      "lines": [
       {
        "action": "replace",

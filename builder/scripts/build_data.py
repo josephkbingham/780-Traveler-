@@ -19,6 +19,8 @@ wb = openpyxl.load_workbook(f'{SRC}/PC00780_Mod_Structure.xlsx', data_only=True)
 wbu = openpyxl.load_workbook(f'{SRC}/wi_docs_by_bom.xlsx', data_only=True)
 ipc = json.load(open(sys.argv[3]))
 IPC_REFS = set(ipc)
+if len(sys.argv) > 5:   # ref des present in the per-part 3D model count as locatable too
+    IPC_REFS |= set(json.load(open(sys.argv[5]))['parts'])
 
 def norm(pn):
     return re.sub(r'[^0-9A-Z]', '', str(pn or '').upper()).lstrip('0')
@@ -169,7 +171,7 @@ def refs_of(text):
     """Ref des tokens in a free-text ref des field, mapped to the 3D/IPC names."""
     out = []
     for t in TOK.findall(str(text or '').upper()):
-        t = {'JP_SAT1': 'JP_SAT', 'JP_SAT2': 'JP_SAT', 'HS1': 'H1', 'HS2': 'H2', 'K32': 'J32'}.get(t, t)
+        t = {'HS1': 'H1', 'HS2': 'H2', 'K32': 'J32', 'R_C187': 'C187', 'C_R187': 'R187'}.get(t, t)
         if re.match(r'^(WI|PC|CA|LA|IP|FS)\d', t):
             continue
         if t not in out:
@@ -396,6 +398,17 @@ for sku in sorted(oracle):
             how = [h for h in how if 'ICT' in h] or []
         elif mod_id in ('MASTER-SLAVE', 'L2-REMOVED'):
             pass
+        if not how and not post_ict:
+            verbs = {l['verb'] for l in lines if l['status'] != 'not_on_bom'}
+            if 'Replace' in verbs:
+                how.append('At each location below, remove the part that is on the board now and solder in the new part.')
+            if 'Install' in verbs:
+                how.append('Fit the new part at each empty location below.')
+            if 'Remove' in verbs:
+                how.append('Remove the parts marked Remove. Do not fit anything in their place.')
+            how.append("Check the new part number and value against the table before soldering.")
+        if any(t in (l.get('bom_refdes') or l['refdes']) for l in lines for t in ('R_C187', 'C_R187')):
+            flags.append("BOM ref des R_C187 / C_R187 are not on the rev B / rev D board data. The view points at C187 / R187. Confirm the footprint names with Engineering.")
         for k, t in TBD.items():
             if k[0] == mod_id: flags.append(t)
         mv = next((v for v in catmods[mod_id]['values'] if v['value'] == value), {})

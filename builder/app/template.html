@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PC00780 Build Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314213d'/%3E%3Crect x='6' y='9' width='20' height='14' rx='2' fill='%231f8a4c'/%3E%3Crect x='10' y='13' width='6' height='6' fill='%23ff7a00'/%3E%3Ccircle cx='21' cy='16' r='2' fill='%23ffd166'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f4f5f7; --panel:#ffffff; --ink:#1b1f24; --muted:#5b6470; --line:#dfe3e8;
@@ -27,6 +28,14 @@ header button:hover{background:#ffffff33}
 #home p.lead{color:var(--muted);margin:0 0 18px}
 .search{display:flex;gap:10px;margin-bottom:18px}
 .search input{flex:1;font-size:20px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px 14px;min-width:120px}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.donecard{background:linear-gradient(135deg,#e9f8ef,#f4fbf6);border:2px solid var(--ok);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.donecard h3{margin:0 0 6px;font-size:22px;color:#15693a}
+.donecard .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.kbd{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;text-align:left}
 .card:hover{border-color:var(--accent);box-shadow:0 2px 10px #0b62d61a}
@@ -99,13 +108,21 @@ table.parts .was{color:var(--muted);font-size:12px}
 
 #viewer{position:relative;background:#1b2430;border-left:1px solid var(--line);min-height:300px}
 #viewer canvas{display:block;width:100%;height:100%}
-.vbar{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;pointer-events:none}
+.vhead{position:absolute;top:10px;left:10px;right:10px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.vbar{align-self:stretch;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
 .vbar button,.vbar input{pointer-events:auto;background:#ffffffe6;border:0;border-radius:8px;padding:6px 10px;font-size:13px}
 .vbar input{width:110px}
 .vbar .sp{flex:1}
 .chips{position:absolute;left:10px;right:10px;bottom:34px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
 .chip{background:#ff7a00;color:#fff;border:0;border-radius:20px;padding:4px 10px;font-weight:700;font-size:13px}
 .chip.no{background:#ffffff33;color:#ddd;font-weight:500}
+.chip.bot{background:#fff;color:#c25400;box-shadow:inset 0 0 0 2px #ff7a00}
+.chip small{font-weight:600;opacity:.8}
+.flipnote{background:#ffd166;color:#3b2a00;font-weight:800;letter-spacing:.04em;padding:6px 14px;border-radius:20px;z-index:3;box-shadow:0 2px 10px #0006;white-space:nowrap}
+.othernote{background:#ffffffd9;color:#333;font-size:12px;padding:3px 10px;border-radius:12px;z-index:3}
+.side{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;background:#e9edf2;color:#334}
+.side.B{background:#fff1d6;color:#8a5200}
+.flipbox{background:#fff8e6;border:1px solid #f3d38f;border-radius:var(--r);padding:9px 14px;margin-bottom:14px;font-size:15px}
 .vnote{position:absolute;left:10px;right:10px;bottom:8px;color:#aab4c2;font-size:11px;z-index:2}
 .vload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfd6df;font-size:14px}
 .seg{display:inline-flex;pointer-events:auto;border-radius:8px;overflow:hidden;background:#ffffffe6}
@@ -155,6 +172,7 @@ table.parts .was{color:var(--muted);font-size:12px}
 <section id="home">
   <h2>Which board are you building?</h2>
   <p class="lead">Type the final part number (PC00780-XXXX). The guide tells you which base board to start from and walks you through every change, with the parts highlighted on the 3D board.</p>
+  <div class="stats" id="stats"></div>
   <div class="search"><input id="q" placeholder="e.g. 3024 or PC00780-4017" autocomplete="off" autofocus></div>
   <div id="cards" class="grid"></div>
   <details class="more" id="fullbuilds"><summary>Full builds and base boards (not conversions)</summary><div></div></details>
@@ -175,17 +193,22 @@ table.parts .was{color:var(--muted);font-size:12px}
   <div id="viewer">
     <div class="vload" id="vload">Loading 3D board...</div>
     <div id="v2d"></div>
+    <div class="vhead">
     <div class="vbar">
-      <span class="seg"><button id="m3d" class="on" title="3D model">3D</button><button id="m2d" title="2D assembly view (top side)">2D</button></span>
+      <span class="seg"><button id="m3d" class="on" title="3D model">3D</button><button id="m2d" title="Flat 2D view">2D</button></span>
+      <span class="seg"><button id="sTop" class="on" title="Show the top side">Top</button><button id="sBot" title="Show the bottom side (board flipped)">Bottom</button></span>
       <button id="vFit" title="Zoom to this step's parts">Zoom to step</button>
-      <button id="vParts" title="Show part bodies solid, see-through, or hide them" style="display:none">Parts: solid</button>
       <button id="vAll" title="Show the whole board">Whole board</button>
-      <button id="vTop" title="Look straight down">Top view</button>
+      <button id="vSquare" title="Look square-on at this side">Square-on</button>
+      <button id="vParts" title="Show part bodies solid, see-through, or hide them" style="display:none">Parts: solid</button>
       <span class="sp"></span>
       <input id="vFind" placeholder="Find ref des" title="Type a ref des (e.g. R120) and press Enter">
     </div>
+    <div class="flipnote" id="flipnote" style="display:none">&#8635; BOTTOM SIDE &mdash; flip the board</div>
+    <div class="othernote" id="othernote" style="display:none"></div>
+    </div>
     <div class="chips" id="chips"></div>
-    <div class="vnote" id="vnote">3D: PC00780.stp (standard board). Part locations: PC00781 rev D test-point data. 1U and reduced-height boards have different heatsinks and magnetics. Drag to rotate, scroll to zoom, right-drag to pan.</div>
+    <div class="vnote" id="vnote"></div>
   </div>
 </section>
 
@@ -202,7 +225,6 @@ table.parts .was{color:var(--muted);font-size:12px}
 <script>
 const DATA = /*DATA*/;
 const BOARD_META = /*META*/;
-const MASKS = /*MASKS*/;
 const BOARD_B64 = "/*BOARD*/";
 const BOARD2D_B64 = "/*BOARD2D*/";
 const BOXES2D = /*BOXES2D*/;
@@ -238,6 +260,9 @@ function renderHome(){
   $('#fullbuilds div').innerHTML = `<table class="plain"><thead><tr><th>PN</th><th>Description</th><th>Note</th></tr></thead><tbody>${fb}</tbody></table>`;
   $('#missing summary').textContent = `Boards with no ref des BOM in the folder yet (${DATA.missing.length})`;
   $('#missing tbody').innerHTML = DATA.missing.map(m => `<tr><td class="mono">${esc(m.sku)}</td><td>${esc(m.desc)}</td><td>${m.usage ? Math.round(m.usage*10)/10 : ''}</td><td>${esc(m.wis||'')}</td></tr>`).join('');
+  const nSteps = SKUS.reduce((a,s)=>a+s.steps.length,0), nBot = new Set(SKUS.flatMap(s=>s.steps.flatMap(t=>(t.hl||[]).filter(r=>sideOf(r)==='B')))).size;
+  $('#stats').innerHTML = [[SKUS.length,'boards ready to build'],[new Set(SKUS.map(s=>s.base)).size,'base boards'],[nSteps,'guided steps'],[nBot,'bottom-side parts flagged'],[DATA.missing.length,'boards waiting for a BOM']]
+    .map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
   $('#buildinfo').textContent = `Built ${DATA.built} from the Oracle ref des BOMs, the PC00780 mod catalog and the WI review in PCBA_Review. ${SKUS.length} boards covered.`;
 }
 $('#q').addEventListener('input', e => renderCards(e.target.value));
@@ -294,19 +319,29 @@ function render(){
   $('#progtxt').textContent = `${nd} of ${steps.length} steps done`;
   const s = steps[stepIx];
   let h = `<div class="stephead"><div class="of">Step ${s.n} of ${steps.length}</div><h2>${esc(s.title)}</h2><p class="why">${esc(s.why||'')}</p></div>`;
+  if (stepIx === steps.length-1 && nd === steps.length){
+    const ts = Object.values(done).map(t => Date.parse(t)).filter(x => !isNaN(x)).sort();
+    const mins = ts.length > 1 ? Math.round((ts[ts.length-1]-ts[0])/60000) : 0;
+    const ni = issues().filter(x => x.sku === cur.sku && x.sn === sn()).length;
+    h += `<div class="donecard"><h3>&#10003; ${esc(cur.sku)} rev ${esc(cur.rev)} complete</h3>
+      <div>${steps.length} steps done${sn() ? ' on S/N <b>' + esc(sn()) + '</b>' : ''}${mins ? ` in about ${mins} min` : ''}. ${ni ? `<b>${ni}</b> issue${ni>1?'s':''} logged.` : 'No issues logged.'}</div>
+      <div class="row"><button class="btn" id="dPrint">Print traveler</button><button class="btn primary" id="dNext">Start the next board &rarr;</button></div></div>`;
+  }
   if (s.kind === 'start'){
     h += `<div class="box" style="border-color:#bcd4fb;background:#f3f8ff"><h3>Base board</h3><div style="font-size:22px;font-weight:700" class="mono">${esc(cur.base)} rev ${esc(cur.base_rev)}</div><div style="color:var(--muted)">${esc(cur.base_desc)}</div></div>`;
   }
   if (s.how && s.how.length) h += `<div class="box"><h3>What to do</h3><ol class="how">${s.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;
   if (s.lines && s.lines.length){
-    h += `<div class="box"><h3>Parts and locations</h3><table class="parts"><thead><tr><th>Do</th><th>Location</th><th>Part</th><th>Qty</th><th>On the base board now</th></tr></thead><tbody>`;
+    const bot = (s.hl||[]).filter(r => sideOf(r) === 'B'), top = (s.hl||[]).filter(r => sideOf(r) === 'T');
+    if (bot.length) h += `<div class="flipbox">&#8635; <b>${top.length ? 'Some parts are' : 'This step is'} on the BOTTOM side</b>: ${esc(bot.join(', '))}. Flip the board.${top.length ? ` Top side: ${esc(top.join(', '))}.` : ''}</div>`;
+    h += `<div class="box"><h3>Parts and locations</h3><table class="parts"><thead><tr><th>Do</th><th>Location</th><th>Side</th><th>Part</th><th>Qty</th><th>On the base board now</th></tr></thead><tbody>`;
     for (const l of s.lines){
       const skip = l.status === 'not_on_bom';
       const loc = l.refdes ? linkRefs(l.refdes, l.hl) : (l.note ? `<span class="ds">${esc(l.note)}</span>` : '<span class="ds">&ndash;</span>');
       const part = l.pn ? `<div class="pn mono">${esc(l.pn)}</div><div class="ds">${esc(l.desc||'')}</div>` : '<span class="ds">no part</span>';
       const was = (l.was||[]).map(w=>esc(w)).join('<br>') || (l.action==='install' && !['Use','Apply'].includes(l.verb) ? '<span class="was">empty</span>' : '');
       const vcls = (l.verb||'').split(' ')[0];
-      h += `<tr class="${skip?'skip':''}"><td><span class="verb ${esc(vcls)}">${esc(l.verb)}</span>${skip?'<div class="ds" style="color:var(--warn)">not on BOM</div>':''}</td><td class="loc mono">${loc}${l.refdes && l.note ? `<div class="ds">${esc(l.note)}</div>` : ''}</td><td>${part}</td><td class="mono">${esc(l.qty)} ${esc(l.uom||'')}</td><td class="was">${was}</td></tr>`;
+      h += `<tr class="${skip?'skip':''}"><td><span class="verb ${esc(vcls)}">${esc(l.verb)}</span>${skip?'<div class="ds" style="color:var(--warn)">not on BOM</div>':''}</td><td class="loc mono">${loc}${l.refdes && l.note ? `<div class="ds">${esc(l.note)}</div>` : ''}</td><td>${(() => { const t = sidesText(l.hl||[]); return t ? `<span class="side ${t==='Bottom'?'B':''}">${t}</span>` : ''; })()}</td><td>${part}</td><td class="mono">${esc(l.qty)} ${esc(l.uom||'')}</td><td class="was">${was}</td></tr>`;
     }
     h += `</tbody></table></div>`;
   }
@@ -324,10 +359,13 @@ function render(){
         <button class="btn" id="isssave" style="background:var(--bad);color:#fff;border-color:var(--bad)">Save issue</button></div></div></div>`;
   const isDone = !!done[s.n];
   h += `<div class="navbar"><span style="display:flex;gap:8px"><button class="btn" id="prev" ${stepIx===0?'disabled':''}>&larr; Back</button><button class="issuebtn" id="issopen" title="Log a problem with this step">&#9873; Report issue</button></span>
-        <button class="btn primary ${isDone?'undo':''}" id="next">${isDone ? 'Done &#10003; (click to undo)' : (stepIx===steps.length-1 ? 'Mark done &#10003;' : 'Done, next step &rarr;')}</button></div>`;
+        <button class="btn primary ${isDone?'undo':''}" id="next">${isDone ? 'Done &#10003; (click to undo)' : (stepIx===steps.length-1 ? 'Mark done &#10003;' : 'Done, next step &rarr;')}</button></div>
+        <div class="kbd">Tip: &larr; / &rarr; keys move between steps. Progress is saved on this PC per board S/N.</div>`;
   $('#main').innerHTML = h;
   $('#main').scrollTop = 0;
   $('#prev').onclick = () => go(stepIx-1);
+  if ($('#dPrint')) $('#dPrint').onclick = () => $('#btnPrint').click();
+  if ($('#dNext')) $('#dNext').onclick = () => { $('#sn').value = ''; loadProgress(); stepIx = 0; render(); V.showStep(cur.steps[0]); $('#sn').focus(); };
   $('#issopen').onclick = () => { $('#issbox').style.display = ''; $('#issform').style.display = ''; $('#isswho').value = store.get('pc780guide:who') || ''; $('#isstext').focus(); };
   $('#isssave').onclick = () => {
     const t = $('#isstext').value.trim(); if (!t) return;
@@ -345,8 +383,8 @@ function render(){
 function linkRefs(text, hl){
   const set = new Set(hl||[]);
   return esc(text).replace(/\b([A-Z]{1,3}_?[A-Z]*\d+[A-Z]?)\b/g, m => {
-    const r = m === 'JP_SAT1' || m === 'JP_SAT2' ? 'JP_SAT' : (m==='HS1'?'H1':m==='HS2'?'H2':m);
-    return set.has(r) ? `<a data-ref="${r}" title="Show ${m} on the 3D board">${m}</a>` : m;
+    const r = ({HS1:'H1', HS2:'H2', R_C187:'C187', C_R187:'R187'})[m] || m;
+    return set.has(r) ? `<a data-ref="${r}" title="Show ${m} on the board view">${m}</a>` : m;
   });
 }
 function go(i){
@@ -367,9 +405,10 @@ $('#btnPrint').onclick = () => {
   let h = `<h1>${esc(cur.sku)} rev ${esc(cur.rev)} build traveler</h1><div>${esc(cur.desc)}</div>
     <div><b>Start with:</b> ${esc(cur.base)} rev ${esc(cur.base_rev)} &nbsp; <b>S/N:</b> ${esc(sn)||'________________'} &nbsp; <b>Printed:</b> ${new Date().toLocaleDateString()}</div>`;
   for (const s of cur.steps){
-    h += `<div class="ps"><b>&#9744; Step ${s.n}: ${esc(s.title)}</b>`;
+    const dt = done[s.n] && sn === $('#sn').value.trim() ? new Date(done[s.n]) : null;
+    h += `<div class="ps"><b>${dt ? '&#9745;' : '&#9744;'} Step ${s.n}: ${esc(s.title)}</b>${dt ? ` <span style="float:right">done ${dt.toLocaleString()}</span>` : ''}`;
     if (s.how && s.how.length) h += `<ol>${s.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
-    if (s.lines && s.lines.length) h += `<table><tr><th>Do</th><th>Location</th><th>Part</th><th>Qty</th><th>Was</th></tr>${s.lines.map(l=>`<tr><td>${esc(l.verb)}${l.status==='not_on_bom'?' (NOT ON BOM)':''}</td><td>${esc(l.refdes||l.note||'')}</td><td>${esc(l.pn||'')} ${esc(l.desc||'')}</td><td>${esc(l.qty)} ${esc(l.uom||'')}</td><td>${(l.was||[]).map(esc).join('; ')}</td></tr>`).join('')}</table>`;
+    if (s.lines && s.lines.length) h += `<table><tr><th>Do</th><th>Location</th><th>Part</th><th>Qty</th><th>Was</th></tr>${s.lines.map(l=>`<tr><td>${esc(l.verb)}${l.status==='not_on_bom'?' (NOT ON BOM)':''}</td><td>${esc(l.refdes||l.note||'')}${sidesText(l.hl||[]) ? ' <b>(' + sidesText(l.hl||[]).toLowerCase() + ')</b>' : ''}</td><td>${esc(l.pn||'')} ${esc(l.desc||'')}</td><td>${esc(l.qty)} ${esc(l.uom||'')}</td><td>${(l.was||[]).map(esc).join('; ')}</td></tr>`).join('')}</table>`;
     if (s.flags && s.flags.length) h += s.flags.map(f=>`<div>&#9888; ${esc(f)}</div>`).join('');
     const pi = issues().filter(x => x.sku === cur.sku && x.sn === sn && x.step === s.n);
     if (pi.length) h += pi.map(x => `<div>&#9873; Issue: ${esc(x.text)} (${esc(x.who||'')} ${new Date(x.ts).toLocaleDateString()})</div>`).join('');
@@ -379,7 +418,29 @@ $('#btnPrint').onclick = () => {
   window.print();
 };
 
-/* short value per ref des for labels, e.g. R120 -> 205K, K1 -> remove */
+/* ---------------- part geometry shared by 2D and 3D ----------------
+   PARTS[ref] = [triStart, triCount, x0,y0,z0, x1,y1,z1, side('T'|'B'), noBody?]  (Gerber mm, board top z=0)
+   Refs missing from the model fall back to the test-point pad box (BOXES2D), top side. */
+const PARTS = BOARD_META.parts;
+const BTOP = BOARD_META.top, BBOT = BOARD_META.bot;
+function partInfo(r){
+  const p = PARTS[r];
+  if (p) return {x0:p[2], y0:p[3], z0:p[4], x1:p[5], y1:p[6], z1:p[7], side:p[8], body:!p[9], inModel:true};
+  const b = BOXES2D[r];
+  if (b) return {x0:b[0], y0:b[1], z0:BTOP, x1:b[2], y1:b[3], z1:BTOP+2, side:'T', body:false, inModel:false};
+  return null;
+}
+function sideOf(r){ const p = partInfo(r); return p ? p.side : null; }
+function sidesText(refs){
+  const s = new Set(refs.map(sideOf).filter(Boolean));
+  return s.size === 2 ? 'Top + Bottom' : s.has('B') ? 'Bottom' : s.has('T') ? 'Top' : '';
+}
+function majoritySide(refs){
+  let t = 0, b = 0; refs.forEach(r => { const s = sideOf(r); if (s === 'T') t++; else if (s === 'B') b++; });
+  return b > t ? 'B' : 'T';
+}
+
+/* short value per ref des for labels, e.g. R120 -> 95.3K, K1 -> remove */
 function stepVals(step){
   const v = {};
   for (const l of (step && step.lines) || []){
@@ -395,85 +456,100 @@ function stepVals(step){
   }
   return v;
 }
-/* ---------------- 2D assembly view (Gerber top copper + mask + silkscreen) ---------------- */
+
+/* one shared Top / Bottom choice for both views. auto = follow the step's parts */
+const SIDE = { cur:'T', auto:true, listeners:[] };
+function setSide(s, manual){
+  SIDE.cur = s; if (manual) SIDE.auto = false;
+  $('#sTop').classList.toggle('on', s === 'T'); $('#sBot').classList.toggle('on', s === 'B');
+  $('#flipnote').style.display = s === 'B' ? '' : 'none';
+  SIDE.listeners.forEach(f => f(s, manual));
+}
+$('#sTop').onclick = () => setSide('T', true);
+$('#sBot').onclick = () => setSide('B', true);
+
+/* ---------------- 2D flat view: Gerber art + part bodies rendered straight down / up ---------------- */
 const D2 = (function(){
   const el = $('#v2d'); const NS = 'http://www.w3.org/2000/svg';
-  const BW = 381, BH = 205, BX = -8, BY = -12;      // board extents in mm, y up
-  let svg, hlg, vb = null, built = false, pending = null, last = [];
+  const BX0 = BOARD_META.board[0], BY0 = BOARD_META.board[1], BX1 = BOARD_META.board[2], BY1 = BOARD_META.board[3];
+  let svg, vb = null, built = false, last = [], lastVals = {};
+  let partsMode = store.get('pc780guide:parts2d') || 0;   // 0 solid, 1 see-through, 2 off
+  const PM = ['Parts: solid', 'Parts: see-through', 'Parts: off'];
+  const X = (x, side) => side === 'B' ? -x : x;          // board x -> svg x (bottom is seen mirrored)
+  function layer(side, L){
+    const cu = side === 'T' ? L.GTL : L.GBL, mk = side === 'T' ? L.GTS : L.GBS, sk = side === 'T' ? L.GTO : L.GBO;
+    const tf = side === 'T' ? 'scale(1,-1)' : 'scale(-1,-1)';
+    const img = side === 'T' ? PARTS2D.T : PARTS2D.B;
+    const ix = side === 'T' ? PARTS2D.XA : -PARTS2D.XB;
+    return `<g id="side${side}" style="display:none">
+      <g transform="${tf}"><rect x="${BX0}" y="${BY0}" width="${BX1-BX0}" height="${BY1-BY0}" rx="2" fill="#0f4a2a" stroke="#0a3520" stroke-width=".6"/>
+        <g fill="#2f7d4a" stroke="#2f7d4a" opacity=".9">${cu}</g><g fill="#c9a227" stroke="#c9a227">${mk}</g></g>
+      <image class="parts" href="${img}" x="${ix}" y="${-PARTS2D.YB}" width="${PARTS2D.XB-PARTS2D.XA}" height="${PARTS2D.YB-PARTS2D.YA}" preserveAspectRatio="none"/>
+      <g transform="${tf}"><g class="silk" fill="#f4f4f4" stroke="#f4f4f4">${sk}</g><g class="body"></g><g class="hl"></g></g>
+      <g class="lb"></g></g>`;
+  }
   async function build(){
     if (built) return; built = true;
     try {
       const bin = Uint8Array.from(atob(BOARD2D_B64), c => c.charCodeAt(0));
-      const txt = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-      const L = JSON.parse(txt);
-      el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="xMidYMid meet"><g transform="scale(1,-1)">
-        <rect x="${BX}" y="${BY}" width="${BW}" height="${BH}" fill="#0d3b22"/>
-        <g fill="#2f7d4a" stroke="#2f7d4a" opacity=".9">${L.GTL}</g>
-        <g fill="#c9a227" stroke="#c9a227">${L.GTS}</g></g>
-        <image id="parts2d" href="${PARTS2D.src}" x="${PARTS2D.x0}" y="${-PARTS2D.y1}" width="${PARTS2D.x1-PARTS2D.x0}" height="${PARTS2D.y1-PARTS2D.y0}" preserveAspectRatio="none"/>
-        <g transform="scale(1,-1)"><g id="silk2d" fill="#f4f4f4" stroke="#f4f4f4">${L.GTO}</g>
-        <g id="body2d"></g><g id="hl2d"></g></g><g id="lb2d"></g></svg>`;
-      svg = el.querySelector('svg'); hlg = svg.querySelector('#hl2d');
-      applyParts();
-      wire();
-      all();
-      if (pending) { show(pending); pending = null; }
+      const L = JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+      el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="xMidYMid meet">${layer('T', L)}${layer('B', L)}</svg>`;
+      svg = el.querySelector('svg');
+      wire(); applyParts(); draw(true);
     } catch(e){ el.innerHTML = '<div class="vload">2D view needs a current Chrome or Edge.</div>'; }
   }
+  function g(side, cls){ return svg.querySelector(`#side${side} .${cls}`); }
   function setVB(x, y, w, h){
     if (!el.clientWidth || !el.clientHeight) { vb = {x, y, w, h}; return; }
     const r = el.clientWidth / el.clientHeight;
     if (w / h < r) { const nw = h * r; x -= (nw - w) / 2; w = nw; } else { const nh = w / r; y -= (nh - h) / 2; h = nh; }
     vb = {x, y, w, h};
     svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
-    const lw = Math.max(0.15, w / 700);
-    svg.querySelectorAll('#hl2d rect').forEach(r => r.setAttribute('stroke-width', lw * 2.2));
-    svg.querySelectorAll('#lb2d text').forEach(t => { t.setAttribute('font-size', Math.max(1.6, w / 45)); t.setAttribute('stroke-width', Math.max(0.3, w / 260)); });
+    svg.querySelectorAll('.hl rect').forEach(r => r.setAttribute('stroke-width', Math.max(0.15, w / 700) * 2.2));
+    svg.querySelectorAll('.lb text').forEach(t => { t.setAttribute('font-size', Math.max(1.6, w / 45)); t.setAttribute('stroke-width', Math.max(0.3, w / 260)); });
   }
-  // board coords (x right, y up) -> svg coords (y flipped)
-  function fitBox(x0, y0, x1, y1){ setVB(x0, -y1, x1 - x0, y1 - y0); }
-  function all(){ if (svg) fitBox(BX, BY, BX + BW, BY + BH); }
-  let partsMode = store.get('pc780guide:parts2d') || 0;   // 0 solid, 1 see-through, 2 off
-  const PM = ['Parts: solid', 'Parts: see-through', 'Parts: off'];
+  function fit(side, x0, y0, x1, y1){
+    const a = X(x0, side), b = X(x1, side);
+    setVB(Math.min(a, b), -y1, Math.abs(b - a), y1 - y0);
+  }
+  function all(){ if (svg) fit(SIDE.cur, BX0 - 2, BY0 - 2, BX1 + 2, BY1 + 2); }
   function applyParts(){
     $('#vParts').textContent = PM[partsMode];
     if (!svg) return;
-    const im = svg.querySelector('#parts2d');
-    im.style.display = partsMode === 2 ? 'none' : '';
-    im.setAttribute('opacity', partsMode === 1 ? 0.4 : 1);
-    svg.querySelector('#silk2d').setAttribute('opacity', partsMode === 0 ? 0.55 : 1);
-    show(last);
+    svg.querySelectorAll('image.parts').forEach(im => { im.style.display = partsMode === 2 ? 'none' : ''; im.setAttribute('opacity', partsMode === 1 ? 0.4 : 1); });
+    svg.querySelectorAll('.silk').forEach(sk => sk.setAttribute('opacity', partsMode === 0 ? 0.55 : 1));
   }
-  $('#vParts').onclick = () => { partsMode = (partsMode + 1) % 3; store.set('pc780guide:parts2d', partsMode); applyParts(); };
-  let lastVals = {};
-  function show(refs, vals, keepView){
-    last = refs; if (vals) lastVals = vals; vals = vals || lastVals;
-    if (!svg){ pending = refs; return; }
-    hlg.innerHTML = ''; const lb = svg.querySelector('#lb2d'); lb.innerHTML = '';
-    const bodies = svg.querySelector('#body2d'); bodies.innerHTML = '';
-    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = 0;
-    for (const r of refs){
-      const b = BOXES2D[r]; if (!b) continue; n++;
-      // parts the 3D model leaves out (small SMT, ICs): draw a body over the pads so the tech sees a part
-      const z = MASKS.masks[r] ? MASKS.masks[r].z : (BOARD_META.boxes[r] ? BOARD_META.boxes[r][4] : 0);
-      if (z < 2.3 && partsMode !== 2){
-        const bx0 = b[0]+0.95, by0 = b[1]+0.95, bx1 = b[2]-0.95, by1 = b[3]-0.95, w = bx1-bx0, h = by1-by0;
-        const two = (r[0]==='R'||r[0]==='C') && w > 0 && h > 0;
-        bodies.insertAdjacentHTML('beforeend', `<rect x="${bx0}" y="${by0}" width="${Math.max(w,0.8)}" height="${Math.max(h,0.8)}" rx=".25" fill="${r[0]==='C'?'#b8875a':'#1f1f1f'}" stroke="#d9d9d9" stroke-width=".12"/>` +
-          (two ? (w >= h
-            ? `<rect x="${bx0}" y="${by0}" width="${w*0.22}" height="${h}" fill="#cfcfcf"/><rect x="${bx1-w*0.22}" y="${by0}" width="${w*0.22}" height="${h}" fill="#cfcfcf"/>`
-            : `<rect x="${bx0}" y="${by0}" width="${w}" height="${h*0.22}" fill="#cfcfcf"/><rect x="${bx0}" y="${by1-h*0.22}" width="${w}" height="${h*0.22}" fill="#cfcfcf"/>`) : ''));
+  $('#vParts').onclick = () => { partsMode = (partsMode + 1) % 3; store.set('pc780guide:parts2d', partsMode); applyParts(); draw(false); };
+  // draw highlights for `last` on the current side; refit when `refit`
+  function draw(refit){
+    if (!svg) return;
+    const side = SIDE.cur;
+    ['T','B'].forEach(s => svg.querySelector('#side' + s).style.display = s === side ? '' : 'none');
+    const hl = g(side, 'hl'), lb = g(side, 'lb'), body = g(side, 'body');
+    hl.innerHTML = ''; lb.innerHTML = ''; body.innerHTML = '';
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = 0, other = 0;
+    for (const r of last){
+      const p = partInfo(r); if (!p) continue;
+      if (p.side !== side){ other++; continue; }
+      n++;
+      if (!p.body && partsMode !== 2){
+        // no body in the model (shunt headers, QD tabs, parts only in the test-point data): draw one
+        body.insertAdjacentHTML('beforeend', `<rect x="${p.x0}" y="${p.y0}" width="${Math.max(p.x1-p.x0,0.8)}" height="${Math.max(p.y1-p.y0,0.8)}" rx=".3" fill="#2a2a2a" stroke="#d9d9d9" stroke-width=".12"/>`);
       }
-      hlg.insertAdjacentHTML('beforeend', `<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" fill="#ff7a00" fill-opacity=".18" stroke="#ff7a00" rx=".6"/>`);
-      const t = vals[r] ? `${r} \u00b7 ${vals[r]}` : r;
-      lb.insertAdjacentHTML('beforeend', `<text x="${(b[0]+b[2])/2}" y="${-b[3]-1}" text-anchor="middle" font-weight="700" fill="#fff" stroke="#ff7a00" paint-order="stroke" font-family="Segoe UI,Arial">${esc(t)}</text>`);
-      x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]);
+      const m = 0.8;
+      hl.insertAdjacentHTML('beforeend', `<rect x="${p.x0-m}" y="${p.y0-m}" width="${p.x1-p.x0+2*m}" height="${p.y1-p.y0+2*m}" fill="#ff7a00" fill-opacity=".18" stroke="#ff7a00" rx=".6"/>`);
+      const t = lastVals[r] ? `${r} · ${lastVals[r]}` : r;
+      if (last.length <= 12) lb.insertAdjacentHTML('beforeend', `<text x="${X((p.x0+p.x1)/2, side)}" y="${-p.y1-m-1}" text-anchor="middle" font-weight="700" fill="#fff" stroke="#ff7a00" paint-order="stroke" font-family="Segoe UI,Arial">${esc(t)}</text>`);
+      x0 = Math.min(x0, p.x0); y0 = Math.min(y0, p.y0); x1 = Math.max(x1, p.x1); y1 = Math.max(y1, p.y1);
     }
-    if (keepView === undefined && arguments.length === 1 && vb) { setVB(vb.x, vb.y, vb.w, vb.h); return; }
+    $('#othernote').style.display = other ? '' : 'none';
+    $('#othernote').textContent = other ? `+${other} part${other>1?'s':''} on the ${side === 'T' ? 'bottom' : 'top'} side` : '';
+    if (!refit) { if (vb) setVB(vb.x, vb.y, vb.w, vb.h); return; }
     if (!n) { all(); return; }
     const w = Math.max(70, (x1 - x0) * 1.6), h = Math.max(45, (y1 - y0) * 1.6), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-    fitBox(cx - w/2, cy - h/2, cx + w/2, cy + h/2);
+    fit(side, cx - w/2, cy - h/2, cx + w/2, cy + h/2);
   }
+  function show(refs, vals){ last = refs; lastVals = vals || {}; draw(true); }
   function wire(){
     let drag = null;
     el.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, vb:{...vb}}; el.classList.add('drag'); el.setPointerCapture(e.pointerId); });
@@ -488,88 +564,51 @@ const D2 = (function(){
       e.preventDefault();
       const f = e.deltaY > 0 ? 1.2 : 1/1.2, rc = el.getBoundingClientRect();
       const px = vb.x + (e.clientX - rc.left) / rc.width * vb.w, py = vb.y + (e.clientY - rc.top) / rc.height * vb.h;
-      const w = Math.min(500, Math.max(8, vb.w * f)), k = w / vb.w;
+      const w = Math.min(520, Math.max(8, vb.w * f)), k = w / vb.w;
       setVB(px - (px - vb.x) * k, py - (py - vb.y) * k, w, vb.h * k);
     }, {passive:false});
     new ResizeObserver(() => { if (vb && el.classList.contains('on')) setVB(vb.x, vb.y, vb.w, vb.h); }).observe(el);
   }
-  function setMode(m){
-    const on = m === '2d';
-    el.classList.toggle('on', on);
-    $('#m2d').classList.toggle('on', on); $('#m3d').classList.toggle('on', !on);
-    $('#vTop').style.display = on ? 'none' : '';
-    $('#vParts').style.display = on ? '' : 'none';
-    $('#vnote').textContent = on
-      ? '2D: flat top view. Parts from PC00780.stp, board art from PC00781 rev D Gerbers. Small parts the model leaves out are drawn over their pads. Drag to pan, scroll to zoom.'
-      : '3D: PC00780.stp (standard board). Part locations: PC00781 rev D test-point data. 1U and reduced-height boards have different heatsinks and magnetics. Drag to rotate, scroll to zoom, right-drag to pan.';
-    store.set('pc780guide:view', m);
-    if (on) build().then(() => show(last, null, false));
-  }
-  $('#m2d').onclick = () => setMode('2d');
-  $('#m3d').onclick = () => setMode('3d');
-  setTimeout(() => setMode(store.get('pc780guide:view') || '3d'), 0);
-  return {show, all, setMode};
+  SIDE.listeners.push(() => draw(true));
+  return {show, all, build, isOn: () => el.classList.contains('on'), redraw: () => draw(true)};
 })();
 
-/* ---------------- 3D viewer ---------------- */
+/* ---------------- 3D viewer: per-part model from the Altium STEP ---------------- */
 const V = (function(){
   const el = $('#viewer');
-  let ready = false, waiters = [], renderer, scene, camera, controls, mesh, geom, baseCol, cellOf, nTri, labelGroup;
-  const M = BOARD_META, G = MASKS.G, X0 = MASKS.x0, Y0 = MASKS.y0;
-  const NY = Math.floor((378 - Y0)/G) + 1;
-  const maskCache = {};
-  function maskCells(ref){
-    if (maskCache[ref]) return maskCache[ref];
-    const set = new Set();
-    const m = MASKS.masks[ref];
-    if (m){
-      const bin = atob(m.b); const n = m.w*m.h;
-      for (let k=0;k<n;k++){ if ((bin.charCodeAt(k>>3) >> (7-(k&7))) & 1){ const i = m.i + Math.floor(k/m.h), j = m.j + (k % m.h); set.add(i*NY+j); } }
-    } else if (M.boxes[ref]){
-      const [x0,y0,x1,y1] = M.boxes[ref];
-      for (let i=Math.floor((x0-X0)/G); i<=Math.floor((x1-X0)/G); i++) for (let j=Math.floor((y0-Y0)/G); j<=Math.floor((y1-Y0)/G); j++) set.add(i*NY+j);
-    }
-    return (maskCache[ref] = set);
-  }
-  async function decode(){
-    const bin = Uint8Array.from(atob(BOARD_B64), c => c.charCodeAt(0));
-    const ds = new DecompressionStream('gzip');
-    const buf = await new Response(new Blob([bin]).stream().pipeThrough(ds)).arrayBuffer();
-    return buf;
-  }
+  let ready = false, waiters = [], renderer, scene, camera, controls, geom, baseCol, labelGroup, anim = null, lastStep = null, curRefs = [], dirty = true;
+  const M = BOARD_META;
   async function init(){
     if (!window.THREE){ $('#vload').textContent = '3D viewer could not start in this browser.'; return; }
     let buf;
-    try { buf = await decode(); } catch(e){ $('#vload').textContent = '3D model needs a current Chrome or Edge.'; return; }
+    try {
+      const bin = Uint8Array.from(atob(BOARD_B64), c => c.charCodeAt(0));
+      buf = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    } catch(e){ $('#vload').textContent = '3D model needs a current Chrome or Edge.'; return; }
     const nv = M.nv, nf = M.nf;
     const q = new Uint16Array(buf, 0, nv*3);
-    const idxOff = nv*6; const idx = new Uint32Array(buf.slice(idxOff, idxOff + nf*12));
-    const pal = new Uint8Array(buf, idxOff + nf*12, nv);
+    const io = nv*6; const idx = new Uint32Array(buf.slice(io, io + nf*12));
+    const pal = new Uint8Array(buf, io + nf*12, nv);
     const pos = new Float32Array(nv*3);
     for (let i=0;i<nv;i++){ pos[3*i]=M.lo[0]+q[3*i]*M.sc[0]; pos[3*i+1]=M.lo[1]+q[3*i+1]*M.sc[1]; pos[3*i+2]=M.lo[2]+q[3*i+2]*M.sc[2]; }
-    baseCol = new Float32Array(nv*3);
-    for (let i=0;i<nv;i++){ const c = M.pal[pal[i]]; baseCol[3*i]=c[0]; baseCol[3*i+1]=c[1]; baseCol[3*i+2]=c[2]; }
+    // un-index so each triangle owns its vertices: crisp flat shading and exact per-part colouring
+    const P = new Float32Array(nf*9), Cc = new Float32Array(nf*9);
+    for (let t=0;t<nf;t++) for (let k=0;k<3;k++){ const v = idx[3*t+k], o = 9*t+3*k, c = M.pal[pal[v]];
+      P[o]=pos[3*v]; P[o+1]=pos[3*v+1]; P[o+2]=pos[3*v+2]; Cc[o]=c[0]; Cc[o+1]=c[1]; Cc[o+2]=c[2]; }
+    baseCol = Cc.slice();
     geom = new THREE.BufferGeometry();
-    geom.setAttribute('position', new THREE.BufferAttribute(pos,3));
-    geom.setAttribute('color', new THREE.BufferAttribute(baseCol.slice(),3));
-    geom.setIndex(new THREE.BufferAttribute(idx,1));
+    geom.setAttribute('position', new THREE.BufferAttribute(P,3));
+    geom.setAttribute('color', new THREE.BufferAttribute(Cc,3));
     geom.computeVertexNormals();
-    nTri = nf; cellOf = new Int32Array(nf); const zc = new Float32Array(nf);
-    for (let t=0;t<nf;t++){
-      const a=idx[3*t],b=idx[3*t+1],c=idx[3*t+2];
-      const x=(pos[3*a]+pos[3*b]+pos[3*c])/3, y=(pos[3*a+1]+pos[3*b+1]+pos[3*c+1])/3, z=(pos[3*a+2]+pos[3*b+2]+pos[3*c+2])/3;
-      zc[t]=z; cellOf[t] = z > 1.7 ? Math.floor((x-X0)/G)*NY + Math.floor((y-Y0)/G) : -1;
-    }
     renderer = new THREE.WebGLRenderer({antialias:true});
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
     el.appendChild(renderer.domElement);
     scene = new THREE.Scene(); scene.background = new THREE.Color(0x1b2430);
     camera = new THREE.PerspectiveCamera(35, 1, 1, 5000); camera.up.set(0,0,1);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x404850, 0.75));
-    const dl = new THREE.DirectionalLight(0xffffff, 0.75); dl.position.set(-150, 260, 400); scene.add(dl);
-    const dl2 = new THREE.DirectionalLight(0xffffff, 0.3); dl2.position.set(300, -200, 200); scene.add(dl2);
-    mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({vertexColors:true, roughness:0.75, metalness:0.05}));
-    scene.add(mesh);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8090a0, 0.7));
+    const d1 = new THREE.DirectionalLight(0xffffff, 0.7); d1.position.set(-150, -260, 400); scene.add(d1);
+    const d2 = new THREE.DirectionalLight(0xffffff, 0.55); d2.position.set(150, -200, -400); scene.add(d2);
+    scene.add(new THREE.Mesh(geom, new THREE.MeshStandardMaterial({vertexColors:true, roughness:0.7, metalness:0.05, flatShading:true, side:THREE.DoubleSide})));
     labelGroup = new THREE.Group(); scene.add(labelGroup);
     controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpacePanning = true;
@@ -578,88 +617,122 @@ const V = (function(){
     ready = true; waiters.forEach(f=>f()); waiters = [];
     animate();
   }
-  function resize(){ if (!renderer) return; const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w,h); camera.aspect = w/Math.max(1,h); camera.updateProjectionMatrix(); }
-  let anim = null;
+  function resize(){ if (!renderer) return; const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w,h); camera.aspect = w/Math.max(1,h); camera.updateProjectionMatrix(); dirty = true; }
+  // draw only when something changed, and never while the 2D view covers the canvas (saves CPU/GPU on shop PCs)
   function animate(){
     requestAnimationFrame(animate);
+    if ($('#v2d').classList.contains('on')) { dirty = true; return; }
+    let moving = false;
     if (anim){
       const t = Math.min(1,(performance.now()-anim.t0)/650), e = t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
       camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.c0, anim.c1, e);
-      if (t>=1) anim = null;
+      if (t>=1) anim = null; moving = true;
     }
-    controls.update(); renderer.render(scene, camera);
+    if (controls.update()) moving = true;
+    if (moving || dirty){ renderer.render(scene, camera); dirty = false; }
   }
-  function flyTo(center, size, top){
-    const d = Math.max(110, size*2.6);
-    const p1 = top ? new THREE.Vector3(center.x, center.y-0.01, center.z + d*1.25) : new THREE.Vector3(center.x - d*0.35, center.y - d*0.75, center.z + d*0.85);
+  // look at `center` from the chosen side; straight=true looks square-on
+  function flyTo(center, size, side, straight){
+    const d = Math.max(110, size*2.4), zs = side === 'B' ? -1 : 1;
+    const p1 = straight ? new THREE.Vector3(center.x, center.y - 0.01, center.z + zs*d*1.2)
+                        : new THREE.Vector3(center.x - d*0.15, center.y - d*0.7, center.z + zs*d*0.9);
     anim = {t0:performance.now(), p0:camera.position.clone(), p1, c0:controls.target.clone(), c1:center.clone()};
   }
-  function boardView(top){ flyTo(new THREE.Vector3(96,184,0), top ? 330 : 400, top); }
+  function boardView(side){ flyTo(new THREE.Vector3((M.board[0]+M.board[2])/2, (M.board[1]+M.board[3])/2, 0), 250, side, false); }
+  function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
   function label(text){
-    const c = document.createElement('canvas'); const ctx = c.getContext('2d');
+    const c = document.createElement('canvas'), ctx = c.getContext('2d');
     ctx.font = 'bold 44px Segoe UI, Arial'; const w = Math.ceil(ctx.measureText(text).width) + 28;
     c.width = w; c.height = 64; ctx.font = 'bold 44px Segoe UI, Arial';
     ctx.fillStyle = '#ff7a00'; roundRect(ctx,0,0,w,64,14); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(text, 14, 34);
     const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:false, transparent:true, sizeAttenuation:false}));
-    sp.userData.aspect = w/64; sp.renderOrder = 10; return sp;
+    sp.scale.set(0.045 * w/64, 0.045, 1); sp.renderOrder = 10; return sp;
   }
-  function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
-  let curRefs = [];
-  function highlight(refs, frame){
+  function clearLabels(){ while (labelGroup.children.length){ const o = labelGroup.children.pop(); if (o.material){ if (o.material.map) o.material.map.dispose(); o.material.dispose(); } if (o.geometry) o.geometry.dispose(); } }
+  function highlight(refs, vals, frame){
     curRefs = refs;
-    const col = geom.attributes.color.array;
-    const dim = refs.length ? 0.45 : 1;
+    const col = geom.attributes.color.array, dim = refs.length ? 0.42 : 1;
     for (let i=0;i<col.length;i++) col[i] = baseCol[i]*dim;
-    const cells = new Set(); refs.forEach(r => maskCells(r).forEach(c => cells.add(c)));
-    const idx = geom.index.array;
-    if (cells.size){
-      for (let t=0;t<nTri;t++){
-        if (cellOf[t] >= 0 && cells.has(cellOf[t])){
-          for (let k=0;k<3;k++){ const v = idx[3*t+k]; col[3*v]=1.0; col[3*v+1]=0.48; col[3*v+2]=0.0; }
-        }
-      }
-    }
-    geom.attributes.color.needsUpdate = true;
-    while (labelGroup.children.length){ const o = labelGroup.children.pop(); if (o.material){ if (o.material.map) o.material.map.dispose(); o.material.dispose(); } if (o.geometry) o.geometry.dispose(); }
+    clearLabels();
     const box = new THREE.Box3();
     for (const r of refs){
-      const b = M.boxes[r]; if (!b) continue;
-      const z = (MASKS.masks[r] && MASKS.masks[r].z) || b[4] || 3;
-      const cx = (b[0]+b[2])/2, cy = (b[1]+b[3])/2;
-      const sp = label(r); const hgt = 0.045; sp.scale.set(hgt*sp.userData.aspect, hgt, 1); sp.position.set(cx, cy, z + 9); labelGroup.add(sp);
-      const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(cx,cy,z+0.5), new THREE.Vector3(cx,cy,z+5.5)]);
-      labelGroup.add(new THREE.Line(g, new THREE.LineBasicMaterial({color:0xff7a00})));
-      const eg = new THREE.EdgesGeometry(new THREE.BoxGeometry(b[2]-b[0], b[3]-b[1], Math.max(1.5, z-1.6)));
-      const e = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({color:0xffb366})); e.position.set(cx, cy, 1.6 + Math.max(1.5, z-1.6)/2); labelGroup.add(e);
-      box.expandByPoint(new THREE.Vector3(b[0],b[1],0)); box.expandByPoint(new THREE.Vector3(b[2],b[3],z));
+      const p = partInfo(r); if (!p) continue;
+      const pr = PARTS[r];
+      if (pr){ for (let i = pr[0]*9, e = (pr[0]+pr[1])*9; i < e; i += 3){ col[i]=1.0; col[i+1]=0.48; col[i+2]=0.0; } }
+      const out = p.side === 'B' ? -1 : 1;
+      const face = p.side === 'B' ? BBOT : BTOP;
+      const tip = p.side === 'B' ? Math.min(p.z0, face - 3) : Math.max(p.z1, face + 3);
+      const cx = (p.x0+p.x1)/2, cy = (p.y0+p.y1)/2;
+      if (!p.body){
+        const hgt = 4, eg = new THREE.EdgesGeometry(new THREE.BoxGeometry(Math.max(1,p.x1-p.x0)+1.5, Math.max(1,p.y1-p.y0)+1.5, hgt));
+        const e = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({color:0xffb366})); e.position.set(cx, cy, face + out*hgt/2); labelGroup.add(e);
+      }
+      if (refs.length <= 8){   // more than that turns into a pile of labels; the chips list them instead
+        const sp = label(vals && vals[r] ? `${r} · ${vals[r]}` : r); sp.position.set(cx, cy, tip + out*8); labelGroup.add(sp);
+        const lg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(cx,cy,tip+out*0.5), new THREE.Vector3(cx,cy,tip+out*5)]);
+        labelGroup.add(new THREE.Line(lg, new THREE.LineBasicMaterial({color:0xff7a00})));
+      }
+      box.expandByPoint(new THREE.Vector3(p.x0, p.y0, p.z0)); box.expandByPoint(new THREE.Vector3(p.x1, p.y1, p.z1));
     }
+    geom.attributes.color.needsUpdate = true; dirty = true;
     if (frame !== false){
-      if (box.isEmpty()) boardView(false);
-      else { const c = box.getCenter(new THREE.Vector3()); const s = box.getSize(new THREE.Vector3()); flyTo(c, Math.max(s.x, s.y, s.z), false); }
+      if (box.isEmpty()) boardView(SIDE.cur);
+      else { const s = box.getSize(new THREE.Vector3()); flyTo(box.getCenter(new THREE.Vector3()), Math.max(s.x, s.y, 25), SIDE.cur, false); }
     }
   }
   function chips(step){
-    const refs = step ? (step.hl||[]) : [];
-    const all = new Set();
-    (step && step.lines || []).forEach(l => (l.refdes||'').toUpperCase().replace(/[^A-Z0-9_ ,-]/g,' ').split(/[\s,]+/).forEach(t => { if (/^[A-Z]{1,3}_?[A-Z]*\d+[A-Z]?$/.test(t)) all.add(t.replace(/^JP_SAT\d$/,'JP_SAT').replace(/^HS(\d)$/,'H$1')); }));
-    refs.forEach(r => all.add(r));
-    const ch = [...all].map(r => (M.boxes[r] || BOXES2D[r]) ? `<button class="chip" data-ref="${r}" title="Zoom to ${r}">${r}</button>` : `<span class="chip no" title="${r} is not in the 3D / test-point data">${r} (no 3D)</span>`).join('');
+    const all = new Set(step ? (step.hl||[]) : []);
+    const MAP = {HS1:'H1', HS2:'H2', R_C187:'C187', C_R187:'R187'};
+    ((step && step.lines) || []).forEach(l => { if (l.status === 'not_on_bom') return;
+      (l.refdes||'').toUpperCase().split(/[^A-Z0-9_]+/).forEach(t => { if (/^[A-Z]{1,3}_?[A-Z]*\d+[A-Z]?$/.test(t) && !/^(WI|PC|CA|LA|IP|FS)\d/.test(t)) all.add(MAP[t] || t); }); });
+    const ch = [...all].map(r => { const s = sideOf(r);
+      return s ? `<button class="chip ${s==='B'?'bot':''}" data-ref="${r}" title="Zoom to ${r} (${s==='B'?'bottom':'top'} side)">${r}${s==='B'?' <small>bottom</small>':''}</button>`
+               : `<span class="chip no" title="${r} is not in the board data">${r} (not located)</span>`; }).join('');
     $('#chips').innerHTML = ch;
     $('#chips').querySelectorAll('button').forEach(b => b.onclick = () => focusRefs([b.dataset.ref]));
   }
-  let lastStep = null;
-  function showStep(step){ lastStep = step; chips(step); D2.show(step.hl||[], stepVals(step)); if (!ready) return; highlight(step.hl||[]); }
-  function focusRefs(refs){ D2.show(refs, lastStep ? stepVals(lastStep) : {}); if (!ready) return; highlight(refs.filter(r=>M.boxes[r])); }
-  $('#vFit').onclick = () => { if (!lastStep) return; D2.show(lastStep.hl||[], stepVals(lastStep)); if (ready) highlight(lastStep.hl||[]); };
-  $('#vAll').onclick = () => { D2.all(); if (ready) boardView(false); };
-  $('#vTop').onclick = () => { if (!ready) return; if (curRefs.length){ const b=new THREE.Box3(); curRefs.forEach(r=>{const x=M.boxes[r]; if(x){b.expandByPoint(new THREE.Vector3(x[0],x[1],0)); b.expandByPoint(new THREE.Vector3(x[2],x[3],x[4]));}}); if(!b.isEmpty()){ const s=b.getSize(new THREE.Vector3()); flyTo(b.getCenter(new THREE.Vector3()), Math.max(s.x,s.y), true); return; } } boardView(true); };
-  $('#vFind').addEventListener('keydown', e => { if (e.key !== 'Enter') return; const r = e.target.value.trim().toUpperCase(); if (M.boxes[r] || BOXES2D[r]) focusRefs([r]); else { e.target.value = ''; e.target.placeholder = r + ' not found'; } });
+  let lastVals = {};
+  function show(refs, vals){
+    lastVals = vals || {};
+    if (SIDE.auto && refs.length) setSide(majoritySide(refs), false); else if (SIDE.auto) setSide('T', false);
+    D2.show(refs, lastVals);
+    if (ready) highlight(refs, lastVals);
+  }
+  function showStep(step){ lastStep = step; SIDE.auto = true; chips(step); show(step.hl||[], stepVals(step)); }
+  function focusRefs(refs){ SIDE.auto = true; show(refs.filter(r => partInfo(r)), lastStep ? stepVals(lastStep) : {}); }
+  SIDE.listeners.push((s, manual) => { if (manual && ready) { if (curRefs.length) highlight(curRefs, lastVals); else boardView(s); } });
+  $('#vFit').onclick = () => { if (lastStep) showStep(lastStep); };
+  $('#vAll').onclick = () => { D2.all(); if (ready) boardView(SIDE.cur); };
+  $('#vSquare').onclick = () => {
+    if (!ready) return;
+    const b = new THREE.Box3(); curRefs.forEach(r => { const p = partInfo(r); if (p && p.side === SIDE.cur){ b.expandByPoint(new THREE.Vector3(p.x0,p.y0,p.z0)); b.expandByPoint(new THREE.Vector3(p.x1,p.y1,p.z1)); } });
+    if (b.isEmpty()) flyTo(new THREE.Vector3((M.board[0]+M.board[2])/2, (M.board[1]+M.board[3])/2, 0), 330, SIDE.cur, true);
+    else { const s = b.getSize(new THREE.Vector3()); flyTo(b.getCenter(new THREE.Vector3()), Math.max(s.x, s.y, 25), SIDE.cur, true); }
+  };
+  $('#vFind').addEventListener('keydown', e => { if (e.key !== 'Enter') return; const r = e.target.value.trim().toUpperCase(); if (partInfo(r)) { focusRefs([r]); e.target.value = ''; e.target.placeholder = 'Find ref des'; } else { e.target.value = ''; e.target.placeholder = r + ' not found'; } });
   function whenReady(f){ if (ready) f(); else waiters.push(f); }
-  init().then(() => { if (lastStep) showStep(lastStep); else boardView(false); });
+  init().then(() => { if (lastStep) showStep(lastStep); else boardView('T'); });
   return {showStep, focusRefs, whenReady};
 })();
+
+/* 3D / 2D switch */
+function setMode(m){
+  const on = m === '2d';
+  $('#v2d').classList.toggle('on', on);
+  $('#m2d').classList.toggle('on', on); $('#m3d').classList.toggle('on', !on);
+  $('#vParts').style.display = on ? '' : 'none';
+  $('#vSquare').style.display = on ? 'none' : '';
+  $('#vnote').textContent = on
+    ? '2D: flat view from the board model (PC00781-05 rev B) over the PC00781 rev D Gerbers. Bottom side is shown as you see it after flipping the board. Drag to pan, scroll to zoom.'
+    : '3D: PC00781-05 rev B board model, every part. Drag to rotate, scroll to zoom, right-drag to pan.';
+  store.set('pc780guide:view', m);
+  if (on) D2.build().then(() => D2.redraw());
+}
+$('#m2d').onclick = () => setMode('2d');
+$('#m3d').onclick = () => setMode('3d');
+setMode(store.get('pc780guide:view') || '3d');
 
 renderHome();
 const h = decodeURIComponent(location.hash.slice(1));
